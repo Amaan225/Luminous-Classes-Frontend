@@ -8,6 +8,10 @@ import { Analytics } from '@vercel/analytics/react'; // <-- 1. Import Analytics
 
 // Analytics opt-out. One flag per device, set by opening ?noanalytics=1 and cleared by ?analytics=1.
 // The admin console is dropped for everyone: it is our own use and it skews every number.
+function analyticsOptedOut() {
+  try { return typeof window !== 'undefined' && window.localStorage.getItem('t49-analytics-optout') === '1'; } catch (e) { return false; }
+}
+
 function analyticsBeforeSend(event) {
   try {
     if (typeof window !== 'undefined' && window.localStorage.getItem('t49-analytics-optout') === '1') return null;
@@ -65,6 +69,8 @@ function App() {
   const isLocalityPage=location.pathname==='/home-tuition-mawaiyya-lucknow';
   const tutorAccounts = import.meta.env.VITE_TUTOR_ACCOUNTS_ENABLED === 'true';
   const isAccountDashboard=tutorAccounts&&location.pathname==='/tutor';
+  const [analyticsEnabled, setAnalyticsEnabled] = React.useState(false);
+  React.useEffect(() => { setAnalyticsEnabled(!analyticsOptedOut()); }, []);
   return (
     // Your modern premium wrapper
     <div className={"min-h-screen font-sans text-slate-900 bg-slate-50 selection:bg-indigo-100 selection:text-indigo-900"+(siteDarkRoute?" t49-sd":"")}>
@@ -89,7 +95,7 @@ function App() {
         </Routes>
 
       {/* 2. Drop the component here so it tracks every page! */}
-      {!isOwnerTest && import.meta.env.VITE_TUTOR_PREVIEW !== 'true' && <Analytics beforeSend={analyticsBeforeSend} />}
+      {!isOwnerTest && import.meta.env.VITE_TUTOR_PREVIEW !== 'true' && analyticsEnabled && <Analytics beforeSend={analyticsBeforeSend} />}
 
     {/* Floating WhatsApp Button (hidden on the admin console, where it covers records on mobile) */}
 {!isAdminRoute && !isOwnerTest && !isAccountDashboard && !isLearnerRoute && import.meta.env.VITE_TUTOR_PREVIEW !== 'true' && (
