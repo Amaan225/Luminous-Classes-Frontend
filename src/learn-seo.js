@@ -15,7 +15,13 @@ export function buildLearnRoutes(catalog){
   const qs=quizzes.filter(q=>q.targets?.includes(exam)),ns=notes.filter(n=>n.targets?.includes(exam));
   if(!qs.length&&!ns.length)continue;
   const base='/learn/'+slugify(exam);
-  const mk=(path,subject,q,n)=>{const c=q.length,label=subject?exam+' '+subject:exam;const lead=c?c+' timed practice '+(c===1?'test':'tests'):n.length+' '+(n.length===1?'note':'notes');return {path,exam,subject:subject||'',title:label+' practice on Tutor49',description:lead+' for '+label+' on Tutor49. Self-practice with answers explained after you submit. Not an official exam.',items:[...q.map(x=>item(x,'quiz')),...n.map(x=>item(x,'note'))],updatedAt:[...q,...n].map(x=>x.updatedAt||'').sort().pop()||''}};
+  const mk=(path,subject,q,n)=>{const c=q.length,label=subject?exam+' '+subject:exam;const lead=c?c+' timed practice '+(c===1?'test':'tests'):n.length+' '+(n.length===1?'note':'notes');
+   // Titles lead with what people actually search: the exam, "practice set", "mock test", free. No year claim: the content is not year-specific.
+   const titles=[label+' Practice Set - Free Mock Test | Tutor49',label+' Free Practice Set | Tutor49',label+' Practice Set | Tutor49'];
+   const title=titles.find(t=>t.length<=62)||titles[titles.length-1];
+   const subjectsCovered=subject?'':new Set(q.flatMap(x=>x.subjects||[])).size;
+   const description=c?'Free '+label+' practice set: '+c+' timed mock '+(c===1?'test':'tests')+(subjectsCovered>1?' across '+subjectsCovered+' subjects':'')+', with answers explained after you submit. Not an official exam.':lead+' for '+label+' on Tutor49. Not an official exam.';
+   return {path,exam,subject:subject||'',title,description,items:[...q.map(x=>item(x,'quiz')),...n.map(x=>item(x,'note'))],updatedAt:[...q,...n].map(x=>x.updatedAt||'').sort().pop()||''}};
   routes.push(mk(base,'',qs,ns));
   for(const s of examSubjects){const q=qs.filter(x=>x.subjects?.includes(s)),n=ns.filter(x=>x.subjects?.includes(s));if(q.length||n.length)routes.push(mk(base+'/'+slugify(s),s,q,n))}
  }

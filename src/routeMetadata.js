@@ -6,12 +6,12 @@ export const routeMetadata = {
     description: 'Connect with tutors for home tuition in Lucknow. Share the class, subjects, area and monthly budget with Tutor49.',
   },
   '/parent': {
-    title: 'Find a Home Tutor in Lucknow | Tutor49',
-    description: 'Post a home tuition requirement in Lucknow for free. Share the class, subjects, area and monthly budget for team review.',
+    title: 'Home Tuition in Lucknow - Post Requirement Free | Tutor49',
+    description: 'Post your home tuition requirement in Lucknow free. Share the class, subjects, area and budget, and the Tutor49 team reviews it before sharing it with tutors.',
   },
   '/tutor': {
-    title: 'Home Tuition Leads in Lucknow | Tutor49',
-    description: 'Sign in to Tutor49 to browse tuition requirements in Lucknow and review lead details before choosing to unlock contact information.',
+    title: 'Home Tuition Leads in Lucknow - Reviewed Leads | Tutor49',
+    description: 'Home tuition leads in Lucknow for tutors: parent requirements are reviewed by the Tutor49 team, and you can see lead details before unlocking a contact.',
   },
   '/register': {
     title: 'Tutor Registration | Tutor49',
