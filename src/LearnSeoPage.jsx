@@ -22,7 +22,7 @@ export default function LearnSeoPage({exam,subject}){
  return <div className="learn-shell"><Seo title={route.title} description={route.description} path={route.path}/>
   <header className="learn-header"><a className="learn-logo" href="/">TUTO₹<span>49</span></a><nav aria-label="Main navigation"><a href="/parent">Parents</a><a href="/tutor">Tutors</a><a href="/learn">Learn</a></nav></header>
   <main className="learn-main"><nav aria-label="Breadcrumb" className="learn-small"><a href="/learn">Learn</a>{route.subject&&<> / <a href={'/learn/'+exam}>{route.exam}</a></>}</nav>
-   <h1>{route.exam}{route.subject?' '+route.subject:''} practice</h1>
+   <h1>{route.exam}{route.subject?' '+route.subject:''} practice set</h1>
    <p className="learn-intro">{route.description}</p>
    {subs.length>0&&<nav aria-label="Subjects" className="learn-seo-links"><h2>By subject</h2><ul>{subs.map(r=><li key={r.path}><a href={r.path}>{r.subject}</a></li>)}</ul></nav>}
    {quizzes.length>0&&<section className="learn-group" aria-label="Timed tests"><h2 className="learn-group-title">Timed tests</h2><div className="learn-quiz-list">{quizzes.map(q=><article className="learn-quiz" key={q.id}><div><h3>{q.title}</h3><p className="learn-kind"><span>{kindLabels[q.kind]||kindLabels.practice}</span>{q.difficulty&&<span className="learn-diff">{difficultyLabels[q.difficulty]}</span>}</p><p>{q.description}</p><div className="learn-metadata"><span>{q.questions} questions</span><span>{q.minutes} minutes</span></div></div></article>)}</div><p><a className="learn-button" href={profileLink(route.exam,route.subject)}>Open these tests</a></p></section>}
