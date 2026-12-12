@@ -6,6 +6,18 @@ import './site-dark.css';
 import ScrollToTop from './ScrollToTop';
 import { Analytics } from '@vercel/analytics/react'; // <-- 1. Import Analytics
 
+// Analytics opt-out. One flag per device, set by opening ?noanalytics=1 and cleared by ?analytics=1.
+// The admin console is dropped for everyone: it is our own use and it skews every number.
+function analyticsBeforeSend(event) {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage.getItem('t49-analytics-optout') === '1') return null;
+    var path = '';
+    try { path = new window.URL(event.url, window.location.href).pathname; } catch (e) { path = ''; }
+    if (path === '/admin' || path.indexOf('/admin/') === 0) return null;
+  } catch (e) {}
+  return event;
+}
+
 import TutorRegistration from './pages/TutorRegistration';
 import LandingPage from './pages/LandingPage';
 import ParentPortal from './pages/ParentPortal';
@@ -77,7 +89,7 @@ function App() {
         </Routes>
 
       {/* 2. Drop the component here so it tracks every page! */}
-      {!isOwnerTest && import.meta.env.VITE_TUTOR_PREVIEW !== 'true' && <Analytics />}
+      {!isOwnerTest && import.meta.env.VITE_TUTOR_PREVIEW !== 'true' && <Analytics beforeSend={analyticsBeforeSend} />}
 
     {/* Floating WhatsApp Button (hidden on the admin console, where it covers records on mobile) */}
 {!isAdminRoute && !isOwnerTest && !isAccountDashboard && !isLearnerRoute && import.meta.env.VITE_TUTOR_PREVIEW !== 'true' && (
