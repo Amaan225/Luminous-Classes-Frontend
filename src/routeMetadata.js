@@ -25,6 +25,10 @@ export const routeMetadata = {
     title: 'Home Tuition in Mawaiyya, Lucknow | Tutor49',
     description: 'Looking for home tuition in Mawaiyya, Lucknow? Post your class, subjects, locality, schedule and monthly budget free for Tutor49 team review.',
   },
+  '/uptet-exam-pattern': {
+    title: 'UPTET 2026-27 Exam Pattern, Dates and Free Practice | Tutor49',
+    description: 'UPTET Paper 1 and Paper 2 pattern: 150 questions, 150 marks, 150 minutes, no negative marking. Exam 26 and 27 February 2027 per Advertisement No. 10/2026, plus free practice sets.',
+  },
   '/terms': {
     title: 'Terms and Conditions | Tutor49',
     description: 'Terms and conditions for using Tutor49.',
