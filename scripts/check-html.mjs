@@ -112,6 +112,20 @@ const learnHtml=await readFile('dist/learn/index.html','utf8');assert.ok(learnHt
   console.log(`Pattern page checks passed on ${EXAM_PATTERNS.length} pages.`);
 }
 
+// Note pages: each public note page carries its heading, both tables, and the way into the timed set and the hub.
+{
+  const { NOTE_PAGES } = await import('../src/notes-pages.js');
+  for (const note of NOTE_PAGES) {
+    const html = await readFile(`dist/notes/${note.slug}/index.html`, 'utf8');
+    assert.ok(html.includes('<h1'), `${note.slug}: heading`);
+    assert.ok((html.match(/<table/g) || []).length >= 2, `${note.slug}: summary and rules tables`);
+    assert.ok(html.includes(`href="${note.setPath}"`), `${note.slug}: link to the timed set`);
+    assert.ok(html.includes(`href="${note.hubPath}"`), `${note.slug}: link up to the exam hub`);
+    assert.ok(html.includes(note.rules[0][0].replace(/&/g, '&amp;')), `${note.slug}: first rule is in the HTML`);
+  }
+  console.log(`Note page checks passed on ${NOTE_PAGES.length} pages.`);
+}
+
 // Share previews + structured data: one set per public page, canonical-matching og:url, honest Organization only on home.
 for (const [path, meta] of Object.entries(routeMetadata)) {
   const html = await readFile(path === '/' ? 'dist/index.html' : `dist${path}/index.html`, 'utf8');

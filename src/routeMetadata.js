@@ -1,6 +1,7 @@
 // Shared by the initial HTML build and client-side navigation.
 import { LOCALITIES } from './locality-data.js';
 import { EXAM_PATTERNS } from './exam-patterns.js';
+import { NOTE_PAGES } from './notes-pages.js';
 export const SITE = 'https://www.tutor49.in';
 export const routeMetadata = {
   '/': {
@@ -49,4 +50,9 @@ for (const place of LOCALITIES) {
 // Exam pattern pages that sit beside the practice sets.
 for (const paper of EXAM_PATTERNS) {
   routeMetadata['/' + paper.slug] = { title: paper.title, description: paper.description };
+}
+
+// Public pages for the exam notes. The PDFs stay behind the login; these carry the structure and the rules.
+for (const note of NOTE_PAGES) {
+  routeMetadata['/notes/' + note.slug] = { title: note.title, description: note.description };
 }

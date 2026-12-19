@@ -1,9 +1,11 @@
 import React,{useEffect,useState} from 'react';
+import {Link} from 'react-router-dom';
 import Seo from './Seo.jsx';
 import {buildLearnRoutes,profileLink,samplesFromCatalog} from './learn-seo.js';
 import {kindLabels,difficultyLabels,markText} from './learner-content.js';
 import {getLearnSeoData} from './learn-seo-data.js';
 import {guideFor,sectionFor} from './exam-guides.js';
+import {noteById} from './notes-pages.js';
 import './learner.css';
 // Every exam with a pattern page links down to it from its hub and its subject pages, so the spine runs
 // pattern page <-> exam hub <-> sets in both directions.
@@ -93,7 +95,7 @@ export default function LearnSeoPage({exam,subject}){
    {PATTERN_LINKS[route.exam]&&<p className="learn-small">More on the exam itself: <a href={PATTERN_LINKS[route.exam]}>{route.exam} exam pattern, marks and dates</a>.</p>}
    {quizzes.length>0&&<section className="learn-group" aria-label="Timed tests"><h2 className="learn-group-title">Timed tests</h2><div className="learn-quiz-list">{quizzes.map(q=><article className="learn-quiz" key={q.id}><div><h3>{q.title}</h3><p className="learn-kind"><span>{kindLabels[q.kind]||kindLabels.practice}</span>{q.difficulty&&<span className="learn-diff">{difficultyLabels[q.difficulty]}</span>}</p><p>{q.description}</p><div className="learn-metadata"><span>{q.questions} questions</span><span>{q.minutes} minutes</span></div></div></article>)}</div><p><a className="learn-button" href={profileLink(route.exam,route.subject)}>Open these tests</a></p></section>}
    {sampleQuiz&&<SampleQuestions quiz={sampleQuiz} sample={samples[sampleQuiz.id]} exam={route.exam} subject={route.subject}/>}
-   {notes.length>0&&<section className="learn-group" aria-label="Notes"><h2 className="learn-group-title">Notes</h2><ul>{notes.map(n=><li key={n.id}><b>{n.title}</b>{n.description&&<> · {n.description}</>}</li>)}</ul></section>}
+   {notes.length>0&&<section className="learn-group" aria-label="Notes"><h2 className="learn-group-title">Notes</h2><ul>{notes.map(n=>{const page=noteById(n.id);return <li key={n.id}>{page?<Link to={'/notes/'+page.slug}><b>{n.title}</b></Link>:<b>{n.title}</b>}{n.description&&<> · {n.description}</>}{page&&<> · <Link to={'/notes/'+page.slug}>outline and rules</Link></>}</li>})}</ul></section>}
    {section&&<section className="learn-guide-block" aria-label={'What this section is in the real paper'}>
     <h2>What this section is in the real {route.exam} paper</h2>
     <p>{section.inPaper}. Topics this section covers:</p>
