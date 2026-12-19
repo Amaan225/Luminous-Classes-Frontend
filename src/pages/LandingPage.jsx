@@ -497,7 +497,7 @@ function LandingPage() {
           <div className="border-t border-slate-800 pt-10 mt-10 flex flex-col md:flex-row justify-between items-center gap-6">
             <p className="text-sm font-medium">© 2026. Empowering Students in Lucknow.</p>
             
-            <div className="flex gap-8 text-sm font-bold uppercase tracking-widest">
+            <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-bold uppercase tracking-widest">
               
               <Link to="/home-tuition-mawaiyya-lucknow" className="hover:text-white transition-colors">Home tuition in Mawaiyya</Link>
               <Link to="/uptet-exam-pattern" className="hover:text-white transition-colors">UPTET exam pattern</Link>
