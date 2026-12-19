@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { EXAM_PATTERNS, patternBySlug } from '../exam-patterns.js';
+import { guideFor } from '../exam-guides.js';
 
 // Exam pattern pages. Only facts that the official notice states, plus a link to the practice sets
 // that already exist for that exam. Dates are included only where the advertisement is known.
@@ -49,6 +50,30 @@ export default function ExamPattern({ slug }) {
             </div>
           </section>
         ))}
+
+        {(() => {
+          const guide = guideFor(data.exam);
+          const sections = Object.entries(guide?.sections || {});
+          if (!sections.length) return null;
+          return (
+            <section className="mb-10">
+              <h2 className="text-2xl font-bold mb-3">What each section covers</h2>
+              <p className="text-slate-700 leading-relaxed mb-4">
+                The syllabus each section prints, and how it is best spent inside the paper. The practice sets linked below are organised the same way, so a section here matches a section there.
+              </p>
+              {sections.map(([name, sec]) => (
+                <div className="mb-6" key={name}>
+                  <h3 className="text-xl font-bold mb-2">{name}</h3>
+                  <p className="text-slate-700 leading-relaxed mb-2">{sec.inPaper}</p>
+                  <ul className="list-disc pl-6 space-y-1 text-slate-700 leading-relaxed mb-2">
+                    {sec.covers.map((topic) => <li key={topic}>{topic}</li>)}
+                  </ul>
+                  <p className="text-slate-700 leading-relaxed">{sec.approach}</p>
+                </div>
+              ))}
+            </section>
+          );
+        })()}
 
         <section className="mb-10">
           <h2 className="text-2xl font-bold mb-3">Practise in the exam shape</h2>

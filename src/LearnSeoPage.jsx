@@ -5,7 +5,9 @@ import {kindLabels,difficultyLabels,markText} from './learner-content.js';
 import {getLearnSeoData} from './learn-seo-data.js';
 import {guideFor,sectionFor} from './exam-guides.js';
 import './learner.css';
-const PATTERN_LINKS={UPTET:'/uptet-exam-pattern',CTET:'/ctet-exam-pattern','SSC CHSL':'/ssc-chsl-exam-pattern'};
+// Every exam with a pattern page links down to it from its hub and its subject pages, so the spine runs
+// pattern page <-> exam hub <-> sets in both directions.
+const PATTERN_LINKS={UPTET:'/uptet-exam-pattern',CTET:'/ctet-exam-pattern','SSC CHSL':'/ssc-chsl-exam-pattern','SSC CGL':'/ssc-cgl-exam-pattern','SSC MTS':'/ssc-mts-exam-pattern','SSC GD':'/ssc-gd-exam-pattern','RRB NTPC':'/rrb-ntpc-exam-pattern','IBPS PO':'/ibps-po-exam-pattern','UGC NET':'/ugc-net-exam-pattern'};
 
 function count(items){const q=items.filter(i=>i.type==='quiz').length,n=items.filter(i=>i.type==='note').length;const bits=[];if(q)bits.push(q+(q===1?' test':' tests'));if(n)bits.push(n+(n===1?' note':' notes'));return bits.join(' and ')||'nothing published yet'}
 

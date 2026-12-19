@@ -96,6 +96,22 @@ const learnHtml=await readFile('dist/learn/index.html','utf8');assert.ok(learnHt
   console.log(`Public sample checks passed on ${samplePages} practice page(s).`);
 }
 
+// Pattern pages: every one carries its own heading, a real table, the official source link and at least two links
+// into the practice sets, so the spine runs pattern page <-> hub <-> sets.
+{
+  const { EXAM_PATTERNS } = await import('../src/exam-patterns.js');
+  for (const paper of EXAM_PATTERNS) {
+    const html = await readFile(`dist/${paper.slug}/index.html`, 'utf8');
+    assert.ok(html.includes('<h1'), `${paper.slug}: heading`);
+    assert.ok((html.match(/<tr/g) || []).length >= 3, `${paper.slug}: pattern table rows`);
+    assert.ok(html.includes(`href="${paper.source[0]}"`), `${paper.slug}: official source link`);
+    const learnLinks = new Set([...html.matchAll(/href="(\/learn[^"]*)"/g)].map((m) => m[1]));
+    assert.ok(learnLinks.size >= 2, `${paper.slug}: needs at least two links into the practice sets, found ${learnLinks.size}`);
+    assert.ok(html.includes('What each section covers') || paper.exam === 'SSC MTS', `${paper.slug}: section coverage block`);
+  }
+  console.log(`Pattern page checks passed on ${EXAM_PATTERNS.length} pages.`);
+}
+
 // Share previews + structured data: one set per public page, canonical-matching og:url, honest Organization only on home.
 for (const [path, meta] of Object.entries(routeMetadata)) {
   const html = await readFile(path === '/' ? 'dist/index.html' : `dist${path}/index.html`, 'utf8');
