@@ -45,3 +45,6 @@
 .ld-trend span.best{background:#111018}
 .ld-trend small{font-size:11px;color:#3d3a52;text-align:center;line-height:1.2}
 @media(max-width:600px){.ld-trend{gap:6px}.ld-trend em{font-size:10px}.ld-trend small{font-size:9px}}
+
+/* The chat button is fixed at the bottom left of this page, so the last card needs room to clear it on phones. */
+@media(max-width:600px){.ld-shell{padding-bottom:104px}}
