@@ -239,10 +239,10 @@ function Privacy() {
         </div>
 
         <div className="text-center mt-12 mb-8">
-          <p className="text-slate-500 text-sm flex items-center justify-center gap-2">
-            <Mail className="w-4 h-4" />
-            Questions, or a request to access or delete your data? Email us at{' '}
-            <a href="mailto:tutor49.official@gmail.com" className="text-indigo-600 font-medium hover:underline">tutor49.official@gmail.com</a>
+          <p className="text-slate-500 text-sm flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-2">
+            <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Questions, or a request to access or delete your data?</span>
+            <a href="mailto:tutor49.official@gmail.com" className="text-indigo-600 font-medium hover:underline break-all">tutor49.official@gmail.com</a>
           </p>
         </div>
 
