@@ -1,4 +1,5 @@
 import LoadingState from '../components/LoadingState';
+import SiteThemeButton from '../components/SiteThemeButton';
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
@@ -117,9 +118,12 @@ function ParentPortal() {
       <div className="pointer-events-none absolute -top-32 -right-32 w-[34rem] h-[34rem] bg-indigo-100/70 rounded-full blur-3xl"></div>
       <div className="pointer-events-none absolute -bottom-32 -left-32 w-[30rem] h-[30rem] bg-violet-100/70 rounded-full blur-3xl"></div>
       <div className="max-w-4xl mx-auto relative z-10">
-        <button onClick={() => navigate('/')} className="flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors mb-8">
-          <ArrowLeft className="w-4 h-4" /> Back to home
-        </button>
+        <div className="flex items-center justify-between mb-8">
+          <button onClick={() => navigate('/')} className="flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-indigo-600 transition-colors">
+            <ArrowLeft className="w-4 h-4" /> Back to home
+          </button>
+          <SiteThemeButton inline />
+        </div>
         <div className="mb-10 text-center md:text-left flex flex-col md:flex-row items-center gap-6">
           <div>
             <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">

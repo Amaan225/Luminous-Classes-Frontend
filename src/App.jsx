@@ -77,7 +77,7 @@ function App() {
   return (
     // Your modern premium wrapper
     <div className={"min-h-screen font-sans text-slate-900 bg-slate-50 selection:bg-indigo-100 selection:text-indigo-900"+(siteDarkRoute?" t49-sd":"")}>
-        {siteDarkRoute&&!isAdminRoute&&<SiteThemeButton raised={isParentRoute} />}
+        {siteDarkRoute&&!isAdminRoute&&!isParentRoute&&<SiteThemeButton />}
         <ScrollToTop />
         <Routes>
           <Route path="/" element={page('/', <LandingPage />)} />

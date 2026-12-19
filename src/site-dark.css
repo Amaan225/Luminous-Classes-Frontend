@@ -2,8 +2,6 @@
 .site-theme-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#4f46e5;cursor:pointer;flex:none}
 .site-theme-btn:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
 .site-theme-fab{position:fixed;right:16px;bottom:16px;z-index:60;box-shadow:0 4px 14px #0002}
-/* On the parent form the floating toggle sat over the corner of the submit button; lift it clear. */
-.site-theme-fab-raised{bottom:6rem}
 html[data-site-theme=dark] .site-theme-btn{background:#211e30;border-color:#514760;color:#c4b5fd}
 html[data-site-theme=dark] .t49-sd{--sd-bg:#14121e;--sd-s:#211e30;--sd-s2:#2b263d;--sd-ink:#f4f1fc;--sd-mut:#c4bed7;--sd-line:#514760;background-color:var(--sd-bg);color:var(--sd-ink)}
 html[data-site-theme=dark] .t49-sd :is(.bg-white,.bg-slate-50,.bg-slate-100,.bg-white\/80,.bg-white\/40){background-color:var(--sd-s)}
