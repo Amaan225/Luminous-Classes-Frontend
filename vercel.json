@@ -101,5 +101,32 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/learn/ssc-cgl/general-studies-gs",
+      "destination": "/learn/ssc-cgl/general-awareness",
+      "statusCode": 301
+    },
+    {
+      "source": "/learn/uptet/general-science",
+      "destination": "/learn/uptet",
+      "statusCode": 301
+    },
+    {
+      "source": "/learn/uptet/general-studies-gs",
+      "destination": "/learn/uptet",
+      "statusCode": 301
+    },
+    {
+      "source": "/learn/ugc-net/reasoning",
+      "destination": "/learn/ugc-net/paper-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/learn/ugc-net/teaching-and-research-aptitude",
+      "destination": "/learn/ugc-net/paper-1",
+      "statusCode": 301
+    }
   ]
 }

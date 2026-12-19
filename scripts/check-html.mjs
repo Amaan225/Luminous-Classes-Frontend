@@ -68,6 +68,34 @@ const learnHtml=await readFile('dist/learn/index.html','utf8');assert.ok(learnHt
   }
 }
 
+// Public sample: a practice page whose set carries a public sample must print the first ten questions with the answers
+// marked in the served HTML, before the "what this section is in the real paper" block, and not inside a <details>.
+{
+  const hubHtml = await readFile('dist/learn/index.html', 'utf8');
+  const hubBlob = hubHtml.match(/id="learn-seo-data">([\s\S]*?)<\/script>/);
+  const hubRoutes = hubBlob ? JSON.parse(hubBlob[1].replace(/\\u003c/g, '<')).routes || [] : [];
+  let samplePages = 0;
+  for (const r of hubRoutes) {
+    const withSample = (r.items || []).filter((i) => i.type === 'quiz' && i.sampleCount > 0);
+    if (!withSample.length) continue;
+    const html = await readFile(`dist${r.path}/index.html`, 'utf8');
+    const first = withSample[0];
+    const shown = Math.min(10, first.sampleCount);
+    const total = first.questions || shown;
+    assert.ok(html.includes(`Sample questions from this set, ${shown} of ${total}`), `${r.path}: the sample heading is missing from the served HTML`);
+    const marked = (html.match(/learn-sample-mark/g) || []).length;
+    assert.equal(marked, shown, `${r.path}: expected ${shown} marked answers in the sample, found ${marked}`);
+    assert.ok(html.includes('Start the full set'), `${r.path}: the sample is missing its start button`);
+    const paper = html.indexOf('What this section is in the real');
+    if (paper >= 0) assert.ok(html.indexOf('Sample questions from this set') < paper, `${r.path}: the sample must sit before the real-paper block`);
+    assert.ok(!/<details[\s\S]{0,400}learn-sample/.test(html), `${r.path}: the sample must not be collapsed inside a <details>`);
+    samplePages++;
+  }
+  const anySample = hubRoutes.some((r) => (r.items || []).some((i) => i.sampleCount > 0));
+  if (anySample) assert.ok(samplePages > 0, 'the catalog carries public samples but no practice page printed one: the sample section is not rendering');
+  console.log(`Public sample checks passed on ${samplePages} practice page(s).`);
+}
+
 // Share previews + structured data: one set per public page, canonical-matching og:url, honest Organization only on home.
 for (const [path, meta] of Object.entries(routeMetadata)) {
   const html = await readFile(path === '/' ? 'dist/index.html' : `dist${path}/index.html`, 'utf8');

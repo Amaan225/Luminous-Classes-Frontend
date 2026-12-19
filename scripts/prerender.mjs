@@ -81,20 +81,33 @@ async function loadCatalog() {
 const learnCatalog = await loadCatalog();
 const learnRoutes = learnCatalog ? buildLearnRoutes(learnCatalog) : [];
 if (learnRoutes.length) {
-  const data = { routes: learnRoutes.map(({ updatedAt, ...r }) => r) };
-  const blob = `<script type="application/json" id="learn-seo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
-  const page = (path, title, description, trail) => template
+  // Per-page build data: the routes for navigation plus the public sample of this page's own sets, so the ten sample
+  // questions render into the served HTML instead of arriving from a client fetch.
+  const samplesFor = (route) => {
+    const out = {};
+    for (const it of route?.items || []) {
+      if (it.type !== 'quiz' || !it.sampleCount) continue;
+      const src = (learnCatalog.quizzes || []).find((q) => q.id === it.id);
+      if (src && Array.isArray(src.sample) && src.sample.length) out[it.id] = src.sample;
+    }
+    return out;
+  };
+  const page = (path, title, description, trail, route) => {
+    const data = { routes: learnRoutes.map(({ updatedAt, ...r }) => r), samples: samplesFor(route) };
+    const blob = `<script type="application/json" id="learn-seo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+    return template
     .replace(/<title>[^<]*<\/title>/, `<title>${escape(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escape(description)}" />`)
     .replace('</head>', `    <link rel="canonical" href="${SITE}${path}" />\n${social(path, title, description)}${crumbJson(trail || [['Home', '/'], [crumbName(path), path]])}  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${render(path, data)}</div>${blob}`);
+  };
   const learn = routeMetadata['/learn'];
   await writeFile('dist/learn/index.html', page('/learn', learn.title, learn.description, [['Home', '/'], ['Learn', '/learn']]));
   for (const r of learnRoutes) {
     await mkdir(`dist${r.path}`, { recursive: true });
     const trail = [['Home', '/'], ['Learn', '/learn'], [r.exam, '/learn/' + r.path.split('/')[2]]];
     if (r.subject) trail.push([r.subject, r.path]);
-    await writeFile(`dist${r.path}/index.html`, page(r.path, r.title, r.description, trail));
+    await writeFile(`dist${r.path}/index.html`, page(r.path, r.title, r.description, trail, r));
     console.log(`Rendered ${r.path} (${r.items.length} published items)`);
   }
   const base = await readFile('dist/sitemap.xml', 'utf8');

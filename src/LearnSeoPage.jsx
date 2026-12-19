@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import Seo from './Seo.jsx';
-import {buildLearnRoutes,profileLink} from './learn-seo.js';
-import {kindLabels,difficultyLabels} from './learner-content.js';
+import {buildLearnRoutes,profileLink,samplesFromCatalog} from './learn-seo.js';
+import {kindLabels,difficultyLabels,markText} from './learner-content.js';
 import {getLearnSeoData} from './learn-seo-data.js';
 import {guideFor,sectionFor} from './exam-guides.js';
 import './learner.css';
@@ -25,6 +25,24 @@ export function LearnSeoLinks(){
  </nav>;
 }
 
+// Static, in the served HTML: the first ten questions of a set with the correct option marked, so a visitor can judge the
+// level before signing in. Not a <details> toggle and not fetched on the client, so it is in the HTML a crawler reads.
+function SampleQuestions({quiz,sample,exam,subject}){
+ const shown=sample.length,total=quiz.questions||shown;
+ return <section className="learn-group learn-sample" aria-label="Sample questions from this set">
+  <h2 className="learn-group-title">{`Sample questions from this set, ${shown} of ${total}`}</h2>
+  <ol className="learn-sample-list">{sample.map(q=><li key={q.n}>
+   <p className="learn-sample-q"><span className="learn-sample-n">{q.n}.</span>{q.text}</p>
+   <ol className="learn-sample-opts">{q.options.map((o,i)=><li key={i} className={i===q.answer?'is-correct':''}><span className="learn-sample-key">{'ABCDEFGH'[i]}</span>{o}{i===q.answer&&<b className="learn-sample-mark">Correct answer</b>}</li>)}</ol>
+   <p className="learn-sample-why">{q.explanation||'Explanation being added.'}</p>
+  </li>)}</ol>
+  <p className="learn-small">These are the first {shown} questions of {quiz.title}, printed here with the answers marked. The rest appear only when you start the set.</p>
+  <p className="learn-small">Marking for this set: {markText(quiz)}.</p>
+  <p className="learn-small">The full set is timed: {total} questions in {quiz.minutes} minutes, scored when you submit.</p>
+  <p><a className="learn-button" href={profileLink(exam,subject)}>Start the full set</a></p>
+ </section>;
+}
+
 function Facts({rows}){
  if(!rows?.length)return null;
  return <table className="learn-facts"><tbody>{rows.map(([k,v])=><tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>;
@@ -44,14 +62,17 @@ function PatternTable({pattern}){
 export default function LearnSeoPage({exam,subject}){
  const path='/learn/'+exam+(subject?'/'+subject:'');
  const [routes,setRoutes]=useState(()=>getLearnSeoData()?.routes||null);
+ const [samples,setSamples]=useState(()=>getLearnSeoData()?.samples||{});
  // Build-time data can be stale (an item unpublished after the build). Re-check the live catalog; a route with nothing published turns noindex.
- useEffect(()=>{let live=true;fetch('/api/learn/catalog').then(r=>r.ok?r.json():null).then(c=>{if(!live)return;if(c&&Array.isArray(c.quizzes)&&Array.isArray(c.notes))setRoutes(buildLearnRoutes(c));else setRoutes(old=>old||[])}).catch(()=>{if(live)setRoutes(old=>old||[])});return()=>{live=false}},[]);
+ useEffect(()=>{let live=true;fetch('/api/learn/catalog').then(r=>r.ok?r.json():null).then(c=>{if(!live)return;if(c&&Array.isArray(c.quizzes)&&Array.isArray(c.notes)){setRoutes(buildLearnRoutes(c));setSamples(samplesFromCatalog(c))}else setRoutes(old=>old||[])}).catch(()=>{if(live)setRoutes(old=>old||[])});return()=>{live=false}},[]);
  const route=(routes||[]).find(r=>r.path===path);
  if(routes&&!route)return <div className="learn-shell"><Seo title="Not found | Tutor49" noindex/><main className="learn-main"><h1>No practice published here yet</h1><p className="learn-intro">There are no published items for this selection. <a href="/learn">Open the learning library</a>.</p></main></div>;
  if(!route)return <div className="learn-shell"><main className="learn-main"><h1>Loading practice</h1></main></div>;
  const subs=(routes||[]).filter(r=>r.exam===route.exam&&r.subject&&!route.subject);
  const others=(routes||[]).filter(r=>!r.subject&&r.exam!==route.exam);
  const quizzes=route.items.filter(i=>i.type==='quiz'),notes=route.items.filter(i=>i.type==='note');
+ // The sample is the first ten questions of the page's first set, printed in the served HTML with the answers marked.
+ const sampleQuiz=quizzes.find(q=>(samples[q.id]||[]).length>0);
  const guide=guideFor(route.exam);
  const section=sectionFor(route.exam,route.subject);
  // Same subject in other exams: the sideways link the page was missing.
@@ -69,6 +90,7 @@ export default function LearnSeoPage({exam,subject}){
    {subs.length>0&&<nav aria-label="Subjects" className="learn-seo-links"><h2>By subject</h2><ul>{subs.map(r=><li key={r.path}><a href={r.path}>{r.subject}</a></li>)}</ul></nav>}
    {PATTERN_LINKS[route.exam]&&<p className="learn-small">More on the exam itself: <a href={PATTERN_LINKS[route.exam]}>{route.exam} exam pattern, marks and dates</a>.</p>}
    {quizzes.length>0&&<section className="learn-group" aria-label="Timed tests"><h2 className="learn-group-title">Timed tests</h2><div className="learn-quiz-list">{quizzes.map(q=><article className="learn-quiz" key={q.id}><div><h3>{q.title}</h3><p className="learn-kind"><span>{kindLabels[q.kind]||kindLabels.practice}</span>{q.difficulty&&<span className="learn-diff">{difficultyLabels[q.difficulty]}</span>}</p><p>{q.description}</p><div className="learn-metadata"><span>{q.questions} questions</span><span>{q.minutes} minutes</span></div></div></article>)}</div><p><a className="learn-button" href={profileLink(route.exam,route.subject)}>Open these tests</a></p></section>}
+   {sampleQuiz&&<SampleQuestions quiz={sampleQuiz} sample={samples[sampleQuiz.id]} exam={route.exam} subject={route.subject}/>}
    {notes.length>0&&<section className="learn-group" aria-label="Notes"><h2 className="learn-group-title">Notes</h2><ul>{notes.map(n=><li key={n.id}><b>{n.title}</b>{n.description&&<> · {n.description}</>}</li>)}</ul></section>}
    {section&&<section className="learn-guide-block" aria-label={'What this section is in the real paper'}>
     <h2>What this section is in the real {route.exam} paper</h2>

@@ -236,3 +236,16 @@ html[data-site-theme=dark] .learn-pattern thead th{background:#232132}
 .learn-topics li{font-size:13px;background:#efecfb;color:#4b3f78;border-radius:999px;padding:4px 11px}
 html[data-site-theme=dark] .learn-seo-links .learn-index>li>ul>li{background:#232132;border-color:#2c2a3d}
 html[data-site-theme=dark] .learn-topics li{background:#26233a;color:#d9d2f7}
+
+/* Public sample: the first ten questions of a set, printed in the served HTML with the answers marked. */
+.learn-sample-list{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.learn-sample-list>li{background:#fff;border:1px solid rgba(17,17,24,.08);border-radius:16px;padding:18px 20px}
+.learn-sample-q{font-weight:600;margin:0 0 10px;line-height:1.45;display:flex;gap:8px}
+.learn-sample-n{color:#5b4bd6;font-variant-numeric:tabular-nums}
+.learn-sample-opts{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.learn-sample-opts>li{display:flex;gap:10px;align-items:baseline;color:#3a3a46;font-size:.95rem;padding:6px 10px;border-radius:10px}
+.learn-sample-opts>li.is-correct{background:rgba(29,163,92,.1);color:#12633a}
+.learn-sample-key{width:1.1em;flex:none;color:#8a8a99;font-size:.8rem;font-weight:700}
+.learn-sample-opts>li.is-correct .learn-sample-key{color:#12633a}
+.learn-sample-mark{margin-left:6px;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.learn-sample-why{margin:0;color:#5c5c6b;font-size:.9rem;line-height:1.5}
