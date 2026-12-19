@@ -39,6 +39,34 @@ const legacy=await readFile('dist/tutor-legacy/index.html','utf8');assert.ok(leg
 console.log('Truthful Lucknow copy, preserved budget input and legacy noindex checks passed.');
 
 const learnHtml=await readFile('dist/learn/index.html','utf8');assert.ok(learnHtml.includes('Tell us what you are learning')||learnHtml.includes('the smarter way to learn'));assert.ok(homeHtml.includes('href="/learn"'));assert.ok((await readFile('dist/sitemap.xml','utf8')).includes('https://www.tutor49.in/learn'));
+// The hub must serve the exam index itself, not a sign-in splash. A catalog-backed build is the only shape that
+// ships, so assert on it: the exam names and the subject list have to be in dist/learn/index.html before any
+// JavaScript runs. A build with no catalog source at all (plain local build) skips with a note.
+{
+  const blob = learnHtml.match(/id="learn-seo-data">([\s\S]*?)<\/script>/);
+  const routes = blob ? (JSON.parse(blob[1].replace(/\\u003c/g, '<')).routes || []) : [];
+  if (routes.length === 0) {
+    console.log('Prerender index check skipped: this build had no catalog source, so there are no /learn routes to assert.');
+  } else {
+    const text = learnHtml.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ');
+    const words = text.split(/\s+/).filter(Boolean).length;
+    assert.ok(learnHtml.includes('SSC CGL'), 'prerendered /learn is missing the exam index (SSC CGL not in the served HTML): the hub is shipping the sign-in splash instead of the list of exams');
+    assert.ok(learnHtml.includes('UPTET'), 'prerendered /learn is missing an exam name (UPTET)');
+    assert.ok(/\d+ tests/.test(learnHtml), 'prerendered /learn is missing the per-exam item counts');
+    assert.ok(words >= 150, `prerendered /learn has only ${words} words, expected at least 150: the index did not render into the served HTML`);
+    const practicePath = 'dist/learn/ssc-chsl/quantitative-aptitude/index.html';
+    try {
+      const practice = await readFile(practicePath, 'utf8');
+      const ptext = practice.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ');
+      const pwords = ptext.split(/\s+/).filter(Boolean).length;
+      assert.ok(pwords >= 400, `prerendered practice page has only ${pwords} words, expected at least 400`);
+      assert.ok(practice.includes('SSC CHSL'), 'prerendered practice page is missing its exam name');
+    } catch (e) {
+      if (e.code !== 'ENOENT') throw e;
+    }
+    console.log(`Prerender index checks passed: /learn serves ${routes.length} routes, ${words} words.`);
+  }
+}
 
 // Share previews + structured data: one set per public page, canonical-matching og:url, honest Organization only on home.
 for (const [path, meta] of Object.entries(routeMetadata)) {
