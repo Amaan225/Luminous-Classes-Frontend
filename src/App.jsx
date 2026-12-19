@@ -69,6 +69,7 @@ function App() {
   const isLearnerRoute=location.pathname==='/learn'||(location.pathname.startsWith('/learn/')&&!location.pathname.startsWith('/learn/dashboard'));
   const isOwnerTest=location.pathname==='/tutor-test';
   const isLocalityPage=location.pathname==='/home-tuition-mawaiyya-lucknow';
+  const isParentRoute=location.pathname.replace(/\/$/,'')==='/parent';
   const tutorAccounts = import.meta.env.VITE_TUTOR_ACCOUNTS_ENABLED === 'true';
   const isAccountDashboard=tutorAccounts&&location.pathname==='/tutor';
   const [analyticsEnabled, setAnalyticsEnabled] = React.useState(false);
@@ -102,8 +103,8 @@ function App() {
       {/* 2. Drop the component here so it tracks every page! */}
       {!isOwnerTest && import.meta.env.VITE_TUTOR_PREVIEW !== 'true' && analyticsEnabled && <Analytics beforeSend={analyticsBeforeSend} />}
 
-    {/* Floating WhatsApp Button (hidden on the admin console, where it covers records on mobile) */}
-{!isAdminRoute && !isOwnerTest && !isAccountDashboard && !isLearnerRoute && import.meta.env.VITE_TUTOR_PREVIEW !== 'true' && (
+    {/* Floating WhatsApp Button (hidden on the admin console and the parent form, where it covers the submit button on mobile) */}
+{!isAdminRoute && !isOwnerTest && !isAccountDashboard && !isLearnerRoute && !isParentRoute && import.meta.env.VITE_TUTOR_PREVIEW !== 'true' && (
 <a
   href="https://wa.me/919984580939?text=Hi%20Tutor49%2C%20I%20have%20a%20question!"
   target="_blank"
