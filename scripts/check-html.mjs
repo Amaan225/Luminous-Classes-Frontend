@@ -46,7 +46,10 @@ for (const [path, meta] of Object.entries(routeMetadata)) {
   assert.equal((html.match(/property="og:title"/g) || []).length, 1, `${path}: one og:title`);
   assert.ok(html.includes(`property="og:url" content="${SITE}${path}"`), `${path}: og:url matches canonical`);
   assert.ok(html.includes('name="twitter:card"'), `${path}: twitter card`);
-  assert.equal((html.match(/application\/ld\+json/g) || []).length, path === '/' ? 1 : 0, `${path}: JSON-LD only on home`);
+  const ldCount = (html.match(/application\/ld\+json/g) || []).length;
+  assert.equal(ldCount, 1, `${path}: exactly one JSON-LD block`);
+  if (path === '/') assert.ok(html.includes('"@type":"Organization"'), 'home: Organization graph');
+  else assert.ok(html.includes('"@type":"BreadcrumbList"'), `${path}: BreadcrumbList`);
 }
 const ld = JSON.parse((await readFile('dist/index.html', 'utf8')).match(/application\/ld\+json">([^<]*)</)[1]);
 assert.ok(ld['@graph'].some((x) => x['@type'] === 'Organization' && !x.address && !x.aggregateRating && !x.telephone), 'Organization has no invented address, rating or phone');

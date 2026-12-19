@@ -3,13 +3,44 @@ import Seo from './Seo.jsx';
 import {buildLearnRoutes,profileLink} from './learn-seo.js';
 import {kindLabels,difficultyLabels} from './learner-content.js';
 import {getLearnSeoData} from './learn-seo-data.js';
+import {guideFor,sectionFor} from './exam-guides.js';
 import './learner.css';
 const PATTERN_LINKS={UPTET:'/uptet-exam-pattern',CTET:'/ctet-exam-pattern','SSC CHSL':'/ssc-chsl-exam-pattern'};
+
+function count(items){const q=items.filter(i=>i.type==='quiz').length,n=items.filter(i=>i.type==='note').length;const bits=[];if(q)bits.push(q+(q===1?' test':' tests'));if(n)bits.push(n+(n===1?' note':' notes'));return bits.join(' and ')||'nothing published yet'}
+
+// Full index of every published exam and subject page. Rendered server-side on /learn so the hub is a real
+// page rather than a sign-in card, and used as the "practice by exam" list.
 export function LearnSeoLinks(){
- const d=getLearnSeoData();const exams=(d?.routes||[]).filter(r=>!r.subject);
+ const d=getLearnSeoData();const routes=(d?.routes||[]);
+ const exams=routes.filter(r=>!r.subject);
  if(!exams.length)return null;
- return <nav className="learn-seo-links" aria-label="Practice by exam"><h2>Practice by exam</h2><ul>{exams.map(r=><li key={r.path}><a href={r.path}>{r.exam}</a></li>)}</ul></nav>;
+ return <nav className="learn-seo-links" aria-label="Practice by exam">
+  <h2>Free practice by exam</h2>
+  <p className="learn-small">{routes.length} pages of free timed practice, written for the exam pattern each one names. Every set shows the answers after you submit.</p>
+  <ul className="learn-index">{exams.map(r=>{const subs=routes.filter(x=>x.exam===r.exam&&x.subject);return <li key={r.path}>
+   <a href={r.path}>{r.exam}</a> <small>{count(r.items)}</small>
+   {subs.length>0&&<ul>{subs.map(s=><li key={s.path}><a href={s.path}>{s.subject}</a> <small>{count(s.items)}</small></li>)}</ul>}
+  </li>})}</ul>
+ </nav>;
 }
+
+function Facts({rows}){
+ if(!rows?.length)return null;
+ return <table className="learn-facts"><tbody>{rows.map(([k,v])=><tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>;
+}
+function PatternTable({pattern}){
+ if(!pattern)return null;
+ return <section className="learn-guide-block">
+  <h2>{pattern.title}</h2>
+  <div className="learn-table-wrap"><table className="learn-pattern">
+   <thead><tr>{pattern.head.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead>
+   <tbody>{pattern.rows.map(r=><tr key={r.join('|')}>{r.map((c,i)=>i===0?<th key={i} scope="row">{c}</th>:<td key={i}>{c}</td>)}</tr>)}</tbody>
+  </table></div>
+  {pattern.note&&<p className="learn-small">{pattern.note}</p>}
+ </section>;
+}
+
 export default function LearnSeoPage({exam,subject}){
  const path='/learn/'+exam+(subject?'/'+subject:'');
  const [routes,setRoutes]=useState(()=>getLearnSeoData()?.routes||null);
@@ -21,16 +52,35 @@ export default function LearnSeoPage({exam,subject}){
  const subs=(routes||[]).filter(r=>r.exam===route.exam&&r.subject&&!route.subject);
  const others=(routes||[]).filter(r=>!r.subject&&r.exam!==route.exam);
  const quizzes=route.items.filter(i=>i.type==='quiz'),notes=route.items.filter(i=>i.type==='note');
+ const guide=guideFor(route.exam);
+ const section=sectionFor(route.exam,route.subject);
+ // Same subject in other exams: the sideways link the page was missing.
+ const cross=(route.subject?(routes||[]).filter(r=>r.subject===route.subject&&r.exam!==route.exam):[]).slice(0,4);
  return <div className="learn-shell"><Seo title={route.title} description={route.description} path={route.path}/>
   <header className="learn-header"><a className="learn-logo" href="/">TUTO₹<span>49</span></a><nav aria-label="Main navigation"><a href="/parent">Parents</a><a href="/tutor">Tutors</a><a href="/learn">Learn</a></nav></header>
   <main className="learn-main"><nav aria-label="Breadcrumb" className="learn-small"><a href="/learn">Learn</a>{route.subject&&<> / <a href={'/learn/'+exam}>{route.exam}</a></>}</nav>
    <h1>{route.exam}{route.subject?' '+route.subject:''} practice set</h1>
    <p className="learn-intro">{route.description}</p>
+   {guide&&<section className="learn-guide" aria-label={route.exam+' at a glance'}>
+    <h2>{route.exam}: what the exam looks like</h2>
+    <Facts rows={guide.facts}/>
+    <PatternTable pattern={guide.pattern}/>
+   </section>}
    {subs.length>0&&<nav aria-label="Subjects" className="learn-seo-links"><h2>By subject</h2><ul>{subs.map(r=><li key={r.path}><a href={r.path}>{r.subject}</a></li>)}</ul></nav>}
-   {PATTERN_LINKS[route.exam]&&<p className="learn-small">Pattern, marks and dates for {route.exam}: <a href={PATTERN_LINKS[route.exam]}>{route.exam} exam pattern</a>.</p>}
+   {PATTERN_LINKS[route.exam]&&<p className="learn-small">More on the exam itself: <a href={PATTERN_LINKS[route.exam]}>{route.exam} exam pattern, marks and dates</a>.</p>}
    {quizzes.length>0&&<section className="learn-group" aria-label="Timed tests"><h2 className="learn-group-title">Timed tests</h2><div className="learn-quiz-list">{quizzes.map(q=><article className="learn-quiz" key={q.id}><div><h3>{q.title}</h3><p className="learn-kind"><span>{kindLabels[q.kind]||kindLabels.practice}</span>{q.difficulty&&<span className="learn-diff">{difficultyLabels[q.difficulty]}</span>}</p><p>{q.description}</p><div className="learn-metadata"><span>{q.questions} questions</span><span>{q.minutes} minutes</span></div></div></article>)}</div><p><a className="learn-button" href={profileLink(route.exam,route.subject)}>Open these tests</a></p></section>}
    {notes.length>0&&<section className="learn-group" aria-label="Notes"><h2 className="learn-group-title">Notes</h2><ul>{notes.map(n=><li key={n.id}><b>{n.title}</b>{n.description&&<> · {n.description}</>}</li>)}</ul></section>}
+   {section&&<section className="learn-guide-block" aria-label={'What this section is in the real paper'}>
+    <h2>What this section is in the real {route.exam} paper</h2>
+    <p>{section.inPaper}. Topics this section covers:</p>
+    <ul className="learn-topics">{section.covers.map(t=><li key={t}>{t}</li>)}</ul>
+    <p>{section.approach}</p>
+   </section>}
+   {guide&&<section className="learn-guide-block"><h2>How to use these sets</h2>{guide.howTo.map(p=><p key={p}>{p}</p>)}</section>}
+   {guide&&<section className="learn-guide-block"><h2>Questions people ask</h2>{guide.faqs.map(([q,a])=><div key={q}><h3>{q}</h3><p>{a}</p></div>)}</section>}
+   {cross.length>0&&<nav aria-label="Same subject in other exams" className="learn-seo-links"><h2>{route.subject} in other exams</h2><ul>{cross.map(r=><li key={r.path}><a href={r.path}>{r.exam}</a></li>)}</ul></nav>}
    <p className="learn-small">Self-practice on your own device. Not an official exam, and the timer is not a proctored one.</p>
+   {guide&&<p className="learn-small">Pattern checked against {guide.source} on {guide.checked}. Tutor49 is not connected to the exam body; always read the official notice for dates, eligibility and fees.</p>}
    {others.length>0&&<nav aria-label="Other exams" className="learn-seo-links"><h2>Other exams</h2><ul>{others.map(r=><li key={r.path}><a href={r.path}>{r.exam}</a></li>)}</ul></nav>}
   </main></div>;
 }

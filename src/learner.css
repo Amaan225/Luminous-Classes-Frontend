@@ -202,3 +202,37 @@ html[data-site-theme=dark] .ld-card .learn-small,html[data-site-theme=dark] .ld-
 html[data-site-theme=dark] .learn-sections span small,html[data-site-theme=dark] .learn-expl-pending{color:#bdb9d3}
 .learn-review-sec{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7a64e0;margin-top:8px}
 html[data-site-theme=dark] .learn-review-sec{color:#b9a0f7}
+
+/* Exam guide blocks on /learn/<exam>[/<subject>] (2026-12-19): pattern facts, section context, FAQs. */
+.learn-guide{margin:26px 0 8px}
+.learn-guide h2,.learn-guide-block h2{font-size:21px;font-weight:780;letter-spacing:-.4px;margin:26px 0 12px}
+.learn-guide-block{margin:26px 0}
+.learn-guide-block h3{font-size:16px;font-weight:730;margin:16px 0 4px;line-height:1.4}
+.learn-guide-block p{font-size:15px;line-height:1.72;color:var(--learn-muted);max-width:760px;margin:0 0 10px}
+.learn-table-wrap{overflow-x:auto;margin:0 0 10px}
+.learn-facts,.learn-pattern{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--learn-line);border-radius:14px;overflow:hidden;font-size:14px}
+.learn-facts th,.learn-facts td,.learn-pattern th,.learn-pattern td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--learn-line);vertical-align:top}
+.learn-facts tr:last-child th,.learn-facts tr:last-child td,.learn-pattern tr:last-child th,.learn-pattern tr:last-child td{border-bottom:0}
+.learn-facts th{width:38%;font-weight:700;color:var(--learn-ink)}
+.learn-facts td{color:var(--learn-muted)}
+.learn-pattern thead th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--learn-muted);font-weight:750;background:#faf9fe}
+.learn-pattern tbody th{font-weight:650;color:var(--learn-ink)}
+.learn-pattern tbody td{color:var(--learn-muted);white-space:nowrap}
+.learn-seo-links .learn-index>li{margin:12px 0;font-weight:700}
+.learn-seo-links .learn-index ul{margin:6px 0 0;padding-left:16px;font-weight:500}
+.learn-seo-links .learn-index ul li{margin:3px 0}
+.learn-seo-links small{font-size:12px;font-weight:600;color:var(--learn-muted)}
+html[data-site-theme=dark] .learn-facts,html[data-site-theme=dark] .learn-pattern{background:#1d1b2b;border-color:#2c2a3d}
+html[data-site-theme=dark] .learn-facts th,html[data-site-theme=dark] .learn-facts td,html[data-site-theme=dark] .learn-pattern th,html[data-site-theme=dark] .learn-pattern td{border-color:#2c2a3d}
+html[data-site-theme=dark] .learn-pattern thead th{background:#232132}
+@media(max-width:600px){.learn-facts th{width:44%}.learn-guide h2,.learn-guide-block h2{font-size:19px}}
+/* /learn index: one exam per row, its subject pages beneath it. */
+.learn-seo-links .learn-index{display:flex;flex-direction:column;gap:16px;padding:0;list-style:none}
+.learn-seo-links .learn-index>li{width:100%}
+.learn-seo-links .learn-index>li>ul{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:8px 0 0}
+.learn-seo-links .learn-index>li>ul>li{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--learn-line);background:#fff;border-radius:999px;padding:5px 12px}
+.learn-seo-links .learn-index>li>ul>li a{font-weight:650}
+.learn-topics{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none;margin:2px 0 14px}
+.learn-topics li{font-size:13px;background:#efecfb;color:#4b3f78;border-radius:999px;padding:4px 11px}
+html[data-site-theme=dark] .learn-seo-links .learn-index>li>ul>li{background:#232132;border-color:#2c2a3d}
+html[data-site-theme=dark] .learn-topics li{background:#26233a;color:#d9d2f7}

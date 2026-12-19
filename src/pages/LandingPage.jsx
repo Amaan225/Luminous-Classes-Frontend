@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GraduationCap, Wallet, Zap, ChevronDown, Star, Quote, Menu, X, ArrowRight } from 'lucide-react';
 import { Phone, Mail, MessageCircle } from 'lucide-react';
+import { LOCALITIES } from '../locality-data.js';
 
 function LandingPage() {
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
@@ -493,6 +494,15 @@ function LandingPage() {
               tutor49.official@gmail.com
             </a>
           </div>
+
+            <div className="mb-8">
+              <p className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-3">Home tuition by area in Lucknow</p>
+              <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold">
+                {LOCALITIES.map((place) => (
+                  <Link key={place.slug} to={'/' + place.slug} className="hover:text-white transition-colors">{place.area}</Link>
+                ))}
+              </div>
+            </div>
 
           <div className="border-t border-slate-800 pt-10 mt-10 flex flex-col md:flex-row justify-between items-center gap-6">
             <p className="text-sm font-medium">© 2026. Empowering Students in Lucknow.</p>

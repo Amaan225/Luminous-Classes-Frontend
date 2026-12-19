@@ -17,7 +17,9 @@ export function buildLearnRoutes(catalog){
   const base='/learn/'+slugify(exam);
   const mk=(path,subject,q,n)=>{const c=q.length,label=subject?exam+' '+subject:exam;const lead=c?c+' timed practice '+(c===1?'test':'tests'):n.length+' '+(n.length===1?'note':'notes');
    // Titles lead with what people actually search: the exam, "practice set", "mock test", free. No year claim: the content is not year-specific.
-   const titles=[label+' Practice Set - Free Mock Test | Tutor49',label+' Free Practice Set | Tutor49',label+' Practice Set | Tutor49'];
+   // People search "mock test" and "practice set" about equally, so the title carries both, strongest phrasing first
+   // and the longest that still fits 62 characters wins.
+   const titles=[label+' Mock Test with Answers | Tutor49',label+' Mock Test - Free Practice Set | Tutor49',label+' Mock Test | Tutor49',label+' Free Practice Set | Tutor49'];
    const subjectsCovered=subject?'':new Set(q.flatMap(x=>x.subjects||[])).size;
    let description=c?'Free '+label+' practice set: '+c+' timed mock '+(c===1?'test':'tests')+(subjectsCovered>1?' across '+subjectsCovered+' subjects':'')+', with answers explained after you submit. Not an official exam.':lead+' for '+label+' on Tutor49. Not an official exam.';
    // UPTET has two cycles both called UPTET 2026, so the copy names the advertisement and the exam date instead of a bare year.

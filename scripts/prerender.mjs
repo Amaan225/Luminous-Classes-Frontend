@@ -2,6 +2,8 @@ import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { render } from '../.prerender/entry-server.js';
 import { SITE, routeMetadata } from '../src/routeMetadata.js';
 import { buildLearnRoutes } from '../src/learn-seo.js';
+import { LOCALITIES } from '../src/locality-data.js';
+import { EXAM_PATTERNS } from '../src/exam-patterns.js';
 
 const template = await readFile('dist/index.html', 'utf8');
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -22,6 +24,17 @@ const social = (path, title, description) => `    <meta property="og:type" conte
     <meta name="twitter:description" content="${escape(description)}" />
     <meta name="twitter:image" content="${SITE}/og-card.png" />\n`;
 const orgJson = `    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Tutor49', url: `${SITE}/`, logo: `${SITE}/tutor-icon-512.png`, description: 'Tutor49 connects parents in Lucknow with home tutors. Parents post a requirement for free and the team reviews it before sharing it with tutors.', areaServed: { '@type': 'City', name: 'Lucknow' } }, { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'Tutor49', url: `${SITE}/`, publisher: { '@id': `${SITE}/#organization` }, inLanguage: 'en-IN' }] })}</script>\n`;
+// Breadcrumb trail, matching the trail the page itself shows. The home page is the root, so it carries none.
+const crumbJson = (trail) => trail.length < 2 ? '' : `    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${path}` })) })}</script>\n`;
+const crumbName = (path) => {
+  const fixed = { '/parent': 'Post a requirement', '/tutor': 'Tutors', '/register': 'Tutor registration', '/learn': 'Learn', '/terms': 'Terms and conditions', '/privacy': 'Privacy policy', '/uptet-exam-pattern': 'UPTET exam pattern' };
+  if (fixed[path]) return fixed[path];
+  const place = LOCALITIES.find((p) => '/' + p.slug === path);
+  if (place) return 'Home tuition in ' + place.area;
+  const paper = EXAM_PATTERNS.find((e) => '/' + e.slug === path);
+  if (paper) return paper.exam + ' exam pattern';
+  return (routeMetadata[path]?.title || path).replace(/ \| Tutor49$/, '');
+};
 
 for (const [path, meta] of Object.entries(routeMetadata)) {
   const body = render(path);
@@ -29,7 +42,7 @@ for (const [path, meta] of Object.entries(routeMetadata)) {
   const html = template
     .replace(/<title>[^<]*<\/title>/, `<title>${escape(meta.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escape(meta.description)}" />`)
-    .replace('</head>', `    <link rel="canonical" href="${SITE}${path}" />\n${social(path, meta.title, meta.description)}${path === '/' ? orgJson : ''}  </head>`)
+    .replace('</head>', `    <link rel="canonical" href="${SITE}${path}" />\n${social(path, meta.title, meta.description)}${path === '/' ? orgJson : crumbJson([['Home', '/'], [crumbName(path), path]])}  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
   if (!html.includes(`<title>${escape(meta.title)}</title>`) || !html.includes(escape(meta.description))) {
     throw new Error(`Metadata missing for ${path}`);
@@ -70,16 +83,18 @@ const learnRoutes = learnCatalog ? buildLearnRoutes(learnCatalog) : [];
 if (learnRoutes.length) {
   const data = { routes: learnRoutes.map(({ updatedAt, ...r }) => r) };
   const blob = `<script type="application/json" id="learn-seo-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
-  const page = (path, title, description) => template
+  const page = (path, title, description, trail) => template
     .replace(/<title>[^<]*<\/title>/, `<title>${escape(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escape(description)}" />`)
-    .replace('</head>', `    <link rel="canonical" href="${SITE}${path}" />\n${social(path, title, description)}  </head>`)
+    .replace('</head>', `    <link rel="canonical" href="${SITE}${path}" />\n${social(path, title, description)}${crumbJson(trail || [['Home', '/'], [crumbName(path), path]])}  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${render(path, data)}</div>${blob}`);
   const learn = routeMetadata['/learn'];
-  await writeFile('dist/learn/index.html', page('/learn', learn.title, learn.description));
+  await writeFile('dist/learn/index.html', page('/learn', learn.title, learn.description, [['Home', '/'], ['Learn', '/learn']]));
   for (const r of learnRoutes) {
     await mkdir(`dist${r.path}`, { recursive: true });
-    await writeFile(`dist${r.path}/index.html`, page(r.path, r.title, r.description));
+    const trail = [['Home', '/'], ['Learn', '/learn'], [r.exam, '/learn/' + r.path.split('/')[2]]];
+    if (r.subject) trail.push([r.subject, r.path]);
+    await writeFile(`dist${r.path}/index.html`, page(r.path, r.title, r.description, trail));
     console.log(`Rendered ${r.path} (${r.items.length} published items)`);
   }
   const base = await readFile('dist/sitemap.xml', 'utf8');
