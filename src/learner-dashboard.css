@@ -45,3 +45,21 @@
 .ld-trend span.best{background:#111018}
 .ld-trend small{font-size:11px;color:#3d3a52;text-align:center;line-height:1.2}
 @media(max-width:600px){.ld-trend{gap:6px}.ld-trend em{font-size:10px}.ld-trend small{font-size:9px}}
+
+/* Collapsible dashboard blocks (2026-12-19): closed by default, headline number always visible, real buttons for
+   keyboard and screen readers. The header stays a header, so the card keeps its shape when open. */
+.ld-fold{padding:0;overflow:hidden}
+.ld-fold-head{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:58px;padding:16px 18px;text-align:left;background:none;border:0;cursor:pointer;color:inherit;font:inherit}
+.ld-fold-head:hover{background:rgba(96,68,207,.04)}
+.ld-fold-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ld-fold-title{font-size:20px;font-weight:750;letter-spacing:-.3px}
+.ld-fold-sum{font-size:14px;color:inherit;opacity:.78;font-weight:600}
+.ld-fold-icon{flex:none;color:var(--learn-purple);transition:transform .18s ease}
+.ld-fold-icon.open{transform:rotate(180deg)}
+.ld-fold-body{padding:0 18px 18px}
+.ld-fold-body[hidden]{display:none}
+.ld-fold-body .learn-small:first-child{margin-top:0}
+@media(max-width:600px){.ld-fold-title{font-size:18px}.ld-fold-sum{font-size:13px}.ld-fold-head{padding:14px 16px}.ld-fold-body{padding:0 16px 16px}}
+
+/* The learner header stays put while the page scrolls, so Dashboard, Test, Notes and the avatar are always reachable. */
+.learn-shell .learn-header{position:sticky;top:0;z-index:60}
