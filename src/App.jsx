@@ -36,6 +36,8 @@ import LearnerPortal from './pages/LearnerPortal';
 import LearnSeoPage from './LearnSeoPage.jsx';
 import MawaiyyaTuition from './pages/MawaiyyaTuition.jsx';
 import UptetExamPattern from './pages/UptetExamPattern.jsx';
+import ExamPatternPage from './pages/ExamPattern.jsx';
+import { EXAM_PATTERNS } from './exam-patterns.js';
 import LocalityTuition from './pages/LocalityTuition.jsx';
 import { LOCALITIES } from './locality-data.js';
 import { routeMetadata } from './routeMetadata.js';
@@ -96,6 +98,9 @@ function App() {
           <Route path="/learn/:exam/:subject" element={<LearnSeoRoute />} />
           <Route path="/home-tuition-mawaiyya-lucknow" element={page('/home-tuition-mawaiyya-lucknow', <MawaiyyaTuition />)} />
           <Route path="/uptet-exam-pattern" element={page('/uptet-exam-pattern', <UptetExamPattern />)} />
+          {EXAM_PATTERNS.map((paper) => (
+            <Route key={paper.slug} path={'/' + paper.slug} element={page('/' + paper.slug, <ExamPatternPage slug={paper.slug} />)} />
+          ))}
           {LOCALITIES.map((place) => (
             <Route key={place.slug} path={'/' + place.slug} element={page('/' + place.slug, <LocalityTuition slug={place.slug} />)} />
           ))}
