@@ -4,6 +4,7 @@ import {buildLearnRoutes,profileLink} from './learn-seo.js';
 import {kindLabels,difficultyLabels} from './learner-content.js';
 import {getLearnSeoData} from './learn-seo-data.js';
 import './learner.css';
+const PATTERN_LINKS={UPTET:'/uptet-exam-pattern',CTET:'/ctet-exam-pattern','SSC CHSL':'/ssc-chsl-exam-pattern'};
 export function LearnSeoLinks(){
  const d=getLearnSeoData();const exams=(d?.routes||[]).filter(r=>!r.subject);
  if(!exams.length)return null;
@@ -26,7 +27,7 @@ export default function LearnSeoPage({exam,subject}){
    <h1>{route.exam}{route.subject?' '+route.subject:''} practice set</h1>
    <p className="learn-intro">{route.description}</p>
    {subs.length>0&&<nav aria-label="Subjects" className="learn-seo-links"><h2>By subject</h2><ul>{subs.map(r=><li key={r.path}><a href={r.path}>{r.subject}</a></li>)}</ul></nav>}
-   {route.exam==='UPTET'&&<p className="learn-small">UPTET Paper 1 and Paper 2 pattern, marks and exam dates: <a href="/uptet-exam-pattern">UPTET exam pattern and dates</a>.</p>}
+   {PATTERN_LINKS[route.exam]&&<p className="learn-small">Pattern, marks and dates for {route.exam}: <a href={PATTERN_LINKS[route.exam]}>{route.exam} exam pattern</a>.</p>}
    {quizzes.length>0&&<section className="learn-group" aria-label="Timed tests"><h2 className="learn-group-title">Timed tests</h2><div className="learn-quiz-list">{quizzes.map(q=><article className="learn-quiz" key={q.id}><div><h3>{q.title}</h3><p className="learn-kind"><span>{kindLabels[q.kind]||kindLabels.practice}</span>{q.difficulty&&<span className="learn-diff">{difficultyLabels[q.difficulty]}</span>}</p><p>{q.description}</p><div className="learn-metadata"><span>{q.questions} questions</span><span>{q.minutes} minutes</span></div></div></article>)}</div><p><a className="learn-button" href={profileLink(route.exam,route.subject)}>Open these tests</a></p></section>}
    {notes.length>0&&<section className="learn-group" aria-label="Notes"><h2 className="learn-group-title">Notes</h2><ul>{notes.map(n=><li key={n.id}><b>{n.title}</b>{n.description&&<> · {n.description}</>}</li>)}</ul></section>}
    <p className="learn-small">Self-practice on your own device. Not an official exam, and the timer is not a proctored one.</p>

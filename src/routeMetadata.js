@@ -1,5 +1,6 @@
 // Shared by the initial HTML build and client-side navigation.
 import { LOCALITIES } from './locality-data.js';
+import { EXAM_PATTERNS } from './exam-patterns.js';
 export const SITE = 'https://www.tutor49.in';
 export const routeMetadata = {
   '/': {
@@ -43,4 +44,9 @@ export const routeMetadata = {
 // Area-level parent landing pages, one route per locality the team serves.
 for (const place of LOCALITIES) {
   routeMetadata['/' + place.slug] = { title: place.title, description: place.description };
+}
+
+// Exam pattern pages that sit beside the practice sets.
+for (const paper of EXAM_PATTERNS) {
+  routeMetadata['/' + paper.slug] = { title: paper.title, description: paper.description };
 }
