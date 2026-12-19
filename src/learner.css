@@ -194,3 +194,11 @@ html[data-site-theme=dark] .learn-shell .ld-last{background:#1d1b2b;border:1px s
 
 /* dark: dashboard text colours that were fixed for the light card */
 html[data-site-theme=dark] .ld-card .learn-small,html[data-site-theme=dark] .ld-empty .learn-small,html[data-site-theme=dark] .ld-stats span,html[data-site-theme=dark] .ld-week small,html[data-site-theme=dark] .ld-bars small,html[data-site-theme=dark] .ld-card .learn-history-row small,html[data-site-theme=dark] .ld-note small{color:#bdb9d3}
+
+/* Result view: time taken, section breakdown, explanation placeholder (2026-12-19) */
+.learn-timeline{margin-top:6px}.learn-timeline b{color:var(--learn-ink);font-weight:750}
+.learn-sections span small{display:block;font-size:11px;font-weight:600;color:#67647d;margin-top:3px}
+.learn-expl-pending{color:#67647d}
+html[data-site-theme=dark] .learn-sections span small,html[data-site-theme=dark] .learn-expl-pending{color:#bdb9d3}
+.learn-review-sec{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7a64e0;margin-top:8px}
+html[data-site-theme=dark] .learn-review-sec{color:#b9a0f7}
