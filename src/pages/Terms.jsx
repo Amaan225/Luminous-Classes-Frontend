@@ -1,12 +1,12 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Shield, AlertCircle, RefreshCcw } from 'lucide-react';
 
 function Terms() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900 pt-12 pb-32 sm:pb-16 px-4 sm:px-6 lg:px-8">
       
       <div className="max-w-4xl mx-auto">
         {/* Navigation */}
@@ -103,7 +103,7 @@ function Terms() {
               </h2>
               <div className="space-y-4 text-slate-600 leading-relaxed">
                 <p>
-                  We treat your data with the utmost respect. 
+                  We treat your data with the utmost respect. The full detail of what we collect, where it is stored and how to have it removed is on our <Link to="/privacy" className="text-indigo-600 font-medium hover:underline">Privacy Policy</Link> page.
                 </p>
                 <ul className="space-y-3 list-disc list-outside ml-5 marker:text-slate-400">
                   <li><strong>Number Masking:</strong> Parent contact numbers are masked securely on our database and are only revealed to verified tutors who execute a successful unlock transaction.</li>

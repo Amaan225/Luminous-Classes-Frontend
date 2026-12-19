@@ -27,6 +27,7 @@ import LandingPage from './pages/LandingPage';
 import ParentPortal from './pages/ParentPortal';
 import TutorPortal from './pages/TutorPortal';
 import Terms from './pages/Terms';
+import Privacy from './pages/Privacy';
 import TutorAccount from './pages/TutorAccount';
 import TutorAccountBoundary from './pages/TutorAccountBoundary';
 import Seo from './Seo';
@@ -63,7 +64,7 @@ function LearnSeoRoute(){const {exam,subject}=useParams();return <LearnSeoPage e
 function App() {
   const location = useLocation();
   useSiteTheme();
-  const siteDarkRoute=['/','/parent','/register','/terms','/admin'].includes(location.pathname.replace(/\/$/,'')||'/');
+  const siteDarkRoute=['/','/parent','/register','/terms','/privacy','/privacy-policy','/admin'].includes(location.pathname.replace(/\/$/,'')||'/');
   const isAdminRoute = location.pathname.startsWith('/admin');
   const isLearnerRoute=location.pathname==='/learn'||(location.pathname.startsWith('/learn/')&&!location.pathname.startsWith('/learn/dashboard'));
   const isOwnerTest=location.pathname==='/tutor-test';
@@ -93,6 +94,8 @@ function App() {
           <Route path="/home-tuition-mawaiyya-lucknow" element={page('/home-tuition-mawaiyya-lucknow', <MawaiyyaTuition />)} />
           <Route path="/uptet-exam-pattern" element={page('/uptet-exam-pattern', <UptetExamPattern />)} />
           <Route path="/terms" element={page('/terms', <Terms />)} />
+          <Route path="/privacy" element={page('/privacy', <Privacy />)} />
+          <Route path="/privacy-policy" element={page('/privacy', <Privacy />)} />
           <Route path="*" element={<NotFound />} />
         </Routes>
 

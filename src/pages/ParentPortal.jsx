@@ -7,7 +7,8 @@ import { ParentChildFigure, ShieldDoodle } from '../components/Doodles';
 
 function ParentPortal() {
   const navigate = useNavigate();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [serverError, setServerError] = useState(null);
   const [submitStatus, setSubmitStatus] = useState('idle');
   
   const [formData, setFormData] = useState({
@@ -54,6 +55,7 @@ function ParentPortal() {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus('idle');
+    setServerError(null);
 
     const payload = {
       ...formData,
@@ -68,6 +70,13 @@ function ParentPortal() {
       setSubmitStatus('success');
       setFormData({ parentName: '', contactNumber: '', subject: '', grade: '', customGrade: '', city: '', customCity: '', location: '', customLocation: '', salary: '', requirements: '' });
     } catch (error) {
+      // Show what the server actually said when it is a plain sentence, and mark the field it names.
+      // Mongoose validation dumps are not shown raw.
+      const data = error?.response?.data || {};
+      const raw = typeof data.error === 'string' ? data.error : (typeof data.message === 'string' ? data.message : '');
+      const named = raw.match(/\b(parentName|contactNumber|subject|grade|city|location|salary)\b/);
+      const technical = /validation failed|Path `|Cast to|E11000|duplicate key/i.test(raw);
+      setServerError({ field: named ? named[1] : null, banner: (!raw || technical || raw.length > 180) ? '' : raw });
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -91,11 +100,19 @@ function ParentPortal() {
     );
   }
 
+  React.useEffect(() => {
+    if (!serverError?.field) return;
+    const el = document.getElementById('parent-' + serverError.field);
+    if (el && typeof el.focus === 'function') el.focus();
+  }, [serverError]);
+  const FIELD_LABELS = { parentName: 'your name', contactNumber: 'your WhatsApp number', subject: 'the subject', grade: 'the class', city: 'the city', location: 'the area', salary: 'the monthly budget' };
+  const invalidCls = (name) => (serverError?.field === name ? ' !border-red-400 !ring-2 !ring-red-100' : '');
+  const invalidAria = (name) => (serverError?.field === name ? 'true' : undefined);
   const hasDetailedAreas = formData.city && detailedLocations[formData.city];
   const availableAreas = hasDetailedAreas ? detailedLocations[formData.city] : [];
 
   return (
-    <div className="min-h-screen bg-slate-50 bg-[radial-gradient(#e0e7ff_1.2px,transparent_1.2px)] [background-size:22px_22px] text-slate-900 font-sans py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50 bg-[radial-gradient(#e0e7ff_1.2px,transparent_1.2px)] [background-size:22px_22px] text-slate-900 font-sans pt-12 pb-32 sm:pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Soft brand wash + one clean parent figure in the background */}
       <div className="pointer-events-none absolute -top-32 -right-32 w-[34rem] h-[34rem] bg-indigo-100/70 rounded-full blur-3xl"></div>
       <div className="pointer-events-none absolute -bottom-32 -left-32 w-[30rem] h-[30rem] bg-violet-100/70 rounded-full blur-3xl"></div>
@@ -121,11 +138,11 @@ function ParentPortal() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-sm font-medium text-slate-700" htmlFor="parent-parentName">Your Name <span className="text-red-500">*</span></label>
-                      <input type="text" id="parent-parentName" name="parentName" required value={formData.parentName} onChange={handleChange} className="px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full" placeholder="e.g. Mr. Sharma" />
+                      <input type="text" id="parent-parentName" name="parentName" required value={formData.parentName} onChange={handleChange} className={"px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full" + invalidCls('parentName')} aria-invalid={invalidAria('parentName')} placeholder="e.g. Mr. Sharma" />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-sm font-medium text-slate-700" htmlFor="parent-contactNumber">WhatsApp Number <span className="text-red-500">*</span></label>
-                      <input type="tel" id="parent-contactNumber" name="contactNumber" required value={formData.contactNumber} onChange={handlePhoneChange} className="px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full" placeholder="10-digit number" />
+                      <input type="tel" id="parent-contactNumber" name="contactNumber" required value={formData.contactNumber} onChange={handlePhoneChange} className={"px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full" + invalidCls('contactNumber')} aria-invalid={invalidAria('contactNumber')} placeholder="10-digit number" />
                     </div>
                   </div>
                 </div>
@@ -134,7 +151,7 @@ function ParentPortal() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-sm font-medium text-slate-700" htmlFor="parent-city">City <span className="text-red-500">*</span></label>
-                      <select id="parent-city" name="city" required value={formData.city} onChange={handleChange} className="px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full appearance-none cursor-pointer">
+                      <select id="parent-city" name="city" required value={formData.city} onChange={handleChange} className={"px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full appearance-none cursor-pointer" + invalidCls('city')} aria-invalid={invalidAria('city')}>
                         <option value="" disabled>Select City</option>
                         {allCities.map(city => <option key={city} value={city}>{city}</option>)}
                       </select>
@@ -148,7 +165,7 @@ function ParentPortal() {
                          <select id="parent-location" disabled className="px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 outline-none w-full appearance-none opacity-50 cursor-not-allowed"><option>Select City First</option></select>
                       ) : hasDetailedAreas ? (
                         <>
-                          <select id="parent-location" name="location" required value={formData.location} onChange={handleChange} className="px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full appearance-none cursor-pointer">
+                          <select id="parent-location" name="location" required value={formData.location} onChange={handleChange} className={"px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full appearance-none cursor-pointer" + invalidCls('location')} aria-invalid={invalidAria('location')}>
                             <option value="" disabled>Select Area</option>
                             {availableAreas.map(area => <option key={area} value={area}>{area}</option>)}
                           </select>
@@ -157,18 +174,18 @@ function ParentPortal() {
                           )}
                         </>
                       ) : (
-                        <input type="text" id="parent-location" name="location" required value={formData.location} onChange={handleChange} className="px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full" placeholder="Type your area (e.g. MG Road)" />
+                        <input type="text" id="parent-location" name="location" required value={formData.location} onChange={handleChange} className={"px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full" + invalidCls('location')} aria-invalid={invalidAria('location')} placeholder="Type your area (e.g. MG Road)" />
                       )}
                     </div>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div className="flex flex-col gap-1.5">
                       <label className="text-sm font-medium text-slate-700" htmlFor="parent-subject">Subject(s) <span className="text-red-500">*</span></label>
-                      <input type="text" id="parent-subject" name="subject" required value={formData.subject} onChange={handleChange} className="px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full" placeholder="e.g. Maths & Science" />
+                      <input type="text" id="parent-subject" name="subject" required value={formData.subject} onChange={handleChange} className={"px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full" + invalidCls('subject')} aria-invalid={invalidAria('subject')} placeholder="e.g. Maths & Science" />
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <label className="text-sm font-medium text-slate-700" htmlFor="parent-grade">Grade / Class <span className="text-red-500">*</span></label>
-                      <select id="parent-grade" name="grade" required value={formData.grade} onChange={handleChange} className="px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full appearance-none cursor-pointer">
+                      <select id="parent-grade" name="grade" required value={formData.grade} onChange={handleChange} className={"px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full appearance-none cursor-pointer" + invalidCls('grade')} aria-invalid={invalidAria('grade')}>
                         <option value="" disabled>Select Grade</option>
                         {grades.map(grade => <option key={grade} value={grade}>{grade}</option>)}
                       </select>
@@ -178,7 +195,7 @@ function ParentPortal() {
                     </div>
                     <div className="flex flex-col gap-1.5 md:col-span-2">
                       <label className="text-sm font-medium text-slate-700" htmlFor="parent-salary">Monthly Budget (₹) <span className="text-red-500">*</span></label>
-                      <input type="number" min="0" id="parent-salary" name="salary" required value={formData.salary} onChange={handleChange} className="px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full" placeholder="e.g. 4000" />
+                      <input type="number" min="0" id="parent-salary" name="salary" required value={formData.salary} onChange={handleChange} className={"px-4 py-3.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none w-full" + invalidCls('salary')} aria-invalid={invalidAria('salary')} placeholder="e.g. 4000" />
                     </div>
                   </div>
                 </div>
@@ -189,7 +206,11 @@ function ParentPortal() {
                   </div>
                 </div>
                 {submitStatus === 'error' && (
-                  <div className="p-4 bg-red-50 text-red-700 rounded-xl text-sm font-medium border border-red-100">Something went wrong while posting your requirement. Please try again.</div>
+                  <div className="p-4 bg-red-50 text-red-700 rounded-xl text-sm font-medium border border-red-100" role="alert">
+                    {serverError?.banner || (serverError?.field
+                      ? `Something went wrong while posting your requirement. Please check ${FIELD_LABELS[serverError.field] || 'the highlighted field'} and try again.`
+                      : 'Something went wrong while posting your requirement. Please try again.')}
+                  </div>
                 )}
                 <button type="submit" disabled={isSubmitting} className="w-full py-4 bg-indigo-600 text-white rounded-xl text-lg font-semibold shadow-lg shadow-indigo-600/20 hover:bg-indigo-700 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-70 flex justify-center items-center gap-2 mt-4">
                   {isSubmitting ? <LoadingState inline label="Securing your request..."/> : 'Post Requirement Free'}

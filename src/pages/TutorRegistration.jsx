@@ -125,7 +125,7 @@ function TutorRegistration() {
 
   // --- THE MODERN FORM UI ---
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900 pt-12 pb-32 sm:pb-16 px-4 sm:px-6 lg:px-8">
       
       <div className="max-w-4xl mx-auto">
         {/* Navigation & Header */}

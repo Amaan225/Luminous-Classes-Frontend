@@ -480,7 +480,7 @@ function LandingPage() {
       {/* ========================================== */}
       {/* 5. FOOTER                                  */}
       {/* ========================================== */}
-      <footer className="bg-slate-900 text-slate-300 py-20 text-center relative z-10">
+      <footer className="bg-slate-900 text-slate-300 pt-20 pb-32 md:pb-20 text-center relative z-10">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="text-3xl font-black text-white mb-8 tracking-tighter">TUTO₹49</h2>
           
@@ -502,6 +502,7 @@ function LandingPage() {
               <Link to="/home-tuition-mawaiyya-lucknow" className="hover:text-white transition-colors">Home tuition in Mawaiyya</Link>
               <Link to="/uptet-exam-pattern" className="hover:text-white transition-colors">UPTET exam pattern</Link>
               <Link to="/terms" className="hover:text-white transition-colors">Terms and Conditions</Link>
+              <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
               
             </div>
           </div>

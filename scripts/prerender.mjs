@@ -13,11 +13,14 @@ const social = (path, title, description) => `    <meta property="og:type" conte
     <meta property="og:title" content="${escape(title)}" />
     <meta property="og:description" content="${escape(description)}" />
     <meta property="og:url" content="${SITE}${path}" />
-    <meta property="og:image" content="${SITE}/tutor-icon-512.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="${SITE}/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Tutor49 - find home tutors in Lucknow" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escape(title)}" />
     <meta name="twitter:description" content="${escape(description)}" />
-    <meta name="twitter:image" content="${SITE}/tutor-icon-512.png" />\n`;
+    <meta name="twitter:image" content="${SITE}/og-card.png" />\n`;
 const orgJson = `    <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Tutor49', url: `${SITE}/`, logo: `${SITE}/tutor-icon-512.png`, description: 'Tutor49 connects parents in Lucknow with home tutors. Parents post a requirement for free and the team reviews it before sharing it with tutors.', areaServed: { '@type': 'City', name: 'Lucknow' } }, { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'Tutor49', url: `${SITE}/`, publisher: { '@id': `${SITE}/#organization` }, inLanguage: 'en-IN' }] })}</script>\n`;
 
 for (const [path, meta] of Object.entries(routeMetadata)) {

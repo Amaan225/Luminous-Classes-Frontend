@@ -41,6 +41,10 @@
       "destination": "/terms/index.html"
     },
     {
+      "source": "/privacy-policy",
+      "destination": "/privacy/index.html"
+    },
+    {
       "source": "/tutor-test",
       "destination": "/tutor-test/index.html"
     },

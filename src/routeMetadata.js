@@ -33,4 +33,8 @@ export const routeMetadata = {
     title: 'Terms and Conditions | Tutor49',
     description: 'Terms and conditions for using Tutor49.',
   },
+  '/privacy': {
+    title: 'Privacy Policy | Tutor49',
+    description: 'What personal information Tutor49 collects from parents, tutors and learners, why, where it is stored, and how to have it removed.',
+  },
 };
