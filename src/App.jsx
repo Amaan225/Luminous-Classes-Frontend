@@ -70,7 +70,8 @@ function App() {
   useSiteTheme();
   const siteDarkRoute=['/','/parent','/register','/terms','/privacy','/privacy-policy','/admin'].includes(location.pathname.replace(/\/$/,'')||'/');
   const isAdminRoute = location.pathname.startsWith('/admin');
-  const isLearnerRoute=location.pathname==='/learn'||(location.pathname.startsWith('/learn/')&&!location.pathname.startsWith('/learn/dashboard'));
+  // The whole learner area, dashboard included: the fixed chat button sat over the score tiles and the chart heading on a phone.
+  const isLearnerRoute=location.pathname==='/learn'||location.pathname.startsWith('/learn/');
   const isOwnerTest=location.pathname==='/tutor-test';
   const isLocalityPage=location.pathname==='/home-tuition-mawaiyya-lucknow';
   const isParentRoute=location.pathname.replace(/\/$/,'')==='/parent';
