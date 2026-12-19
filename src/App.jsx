@@ -45,7 +45,7 @@ import { LOCALITIES } from './locality-data.js';
 import { routeMetadata } from './routeMetadata.js';
 const AdminPortal = React.lazy(() => import('./pages/AdminPortal'));
 const LearnerDashboardPreview = React.lazy(() => import('./pages/LearnerDashboardPreview'));
-const LearnerDashboard = React.lazy(() => import('./pages/LearnerDashboard'));
+import LearnerDashboard from './pages/LearnerDashboard';
 
 function NotFound() {
   return (

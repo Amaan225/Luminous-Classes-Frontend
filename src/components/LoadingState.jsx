@@ -14,8 +14,12 @@ function Hourglass({size}){
  return <span className="t49-hourglass" style={box} aria-hidden="true"><span ref={ref} style={{display:'block',width:size,height:size}}/>{failed&&<svg viewBox="0 0 48 48" width={size} height={size} style={{position:'absolute',inset:0}}><path d="M12 6h24M12 42h24M14 6c0 10 6 14 10 18-4 4-10 8-10 18M34 6c0 10-6 14-10 18 4 4 10 8 10 18" fill="none" stroke="#0b1b33" strokeWidth="3" strokeLinecap="round"/><path d="M19 36h10l-5-7z" fill="#ff5a5f"/></svg>}</span>;
 }
 
-// Only mount while a real request is pending. No artificial delay or blocked page overlay.
-export default function LoadingState({label='Loading...',inline=false}){
+// Only mount while a real request is pending. No artificial minimum display time and no blocked page overlay.
+// A wait shorter than `delay` shows nothing at all: a loader that flashes for 80ms is what makes a fast page feel slow.
+export default function LoadingState({label='Loading...',inline=false,delay=180}){
+ const [due,setDue]=useState(delay<=0);
+ React.useEffect(()=>{if(delay<=0)return;const t=setTimeout(()=>setDue(true),delay);return()=>clearTimeout(t)},[delay]);
+ if(!due)return null;
  if(inline)return <span role="status" aria-live="polite" aria-busy="true" className="t49-loading t49-loading-inline"><span className="t49-loading-line"><Hourglass size={30}/><span>{label}</span></span></span>;
  return <div role="status" aria-live="polite" aria-busy="true" className="t49-loading t49-loading-block t49-loading-full"><Hourglass size={220}/><span className="t49-sr">{label}</span></div>;
 }
