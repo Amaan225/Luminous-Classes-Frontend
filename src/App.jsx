@@ -36,6 +36,8 @@ import LearnerPortal from './pages/LearnerPortal';
 import LearnSeoPage from './LearnSeoPage.jsx';
 import MawaiyyaTuition from './pages/MawaiyyaTuition.jsx';
 import UptetExamPattern from './pages/UptetExamPattern.jsx';
+import LocalityTuition from './pages/LocalityTuition.jsx';
+import { LOCALITIES } from './locality-data.js';
 import { routeMetadata } from './routeMetadata.js';
 const AdminPortal = React.lazy(() => import('./pages/AdminPortal'));
 const LearnerDashboardPreview = React.lazy(() => import('./pages/LearnerDashboardPreview'));
@@ -94,6 +96,9 @@ function App() {
           <Route path="/learn/:exam/:subject" element={<LearnSeoRoute />} />
           <Route path="/home-tuition-mawaiyya-lucknow" element={page('/home-tuition-mawaiyya-lucknow', <MawaiyyaTuition />)} />
           <Route path="/uptet-exam-pattern" element={page('/uptet-exam-pattern', <UptetExamPattern />)} />
+          {LOCALITIES.map((place) => (
+            <Route key={place.slug} path={'/' + place.slug} element={page('/' + place.slug, <LocalityTuition slug={place.slug} />)} />
+          ))}
           <Route path="/terms" element={page('/terms', <Terms />)} />
           <Route path="/privacy" element={page('/privacy', <Privacy />)} />
           <Route path="/privacy-policy" element={page('/privacy', <Privacy />)} />

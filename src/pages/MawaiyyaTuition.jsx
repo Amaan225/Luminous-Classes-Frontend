@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { LOCALITIES } from '../locality-data.js';
 
 const faqs = [
   ['Is posting a parent requirement free?', 'Yes. Parents can submit a requirement for free. Tutor registration and contact-unlock charges are separate. For a requirement posted online, the parent and tutor agree the tuition fee directly.'],
@@ -62,6 +63,15 @@ export default function MawaiyyaTuition() {
             ))}
           </div>
         </section>
+
+        <nav aria-label="Other areas in Lucknow" className="mb-12">
+          <h2 className="text-2xl font-bold mb-3">Other areas in Lucknow</h2>
+          <ul className="list-disc pl-6 space-y-2 text-slate-700">
+            {LOCALITIES.map((l) => (
+              <li key={l.slug}><Link to={'/' + l.slug} className="text-indigo-600 underline">Home tuition in {l.area}</Link></li>
+            ))}
+          </ul>
+        </nav>
 
         <Link to="/parent" className="inline-block rounded-xl bg-indigo-600 px-6 py-3 font-bold text-white hover:bg-indigo-700">Post a requirement free</Link>
       </div>

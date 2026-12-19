@@ -1,4 +1,5 @@
 // Shared by the initial HTML build and client-side navigation.
+import { LOCALITIES } from './locality-data.js';
 export const SITE = 'https://www.tutor49.in';
 export const routeMetadata = {
   '/': {
@@ -38,3 +39,8 @@ export const routeMetadata = {
     description: 'What personal information Tutor49 collects from parents, tutors and learners, why, where it is stored, and how to have it removed.',
   },
 };
+
+// Area-level parent landing pages, one route per locality the team serves.
+for (const place of LOCALITIES) {
+  routeMetadata['/' + place.slug] = { title: place.title, description: place.description };
+}
