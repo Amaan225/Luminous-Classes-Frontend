@@ -48,6 +48,7 @@ export default function CutoffPage({ slug }) {
           <ul className="space-y-2 text-slate-700">
             <li><a className="text-indigo-700 underline" href={data.source[0]} target="_blank" rel="noopener noreferrer">{data.source[1]}</a></li>
             {data.source2 && <li><a className="text-indigo-700 underline" href={data.source2[0]} target="_blank" rel="noopener noreferrer">{data.source2[1]}</a></li>}
+            {data.source3 && <li><a className="text-indigo-700 underline" href={data.source3[0]} target="_blank" rel="noopener noreferrer">{data.source3[1]}</a></li>}
           </ul>
           <p className="text-sm text-slate-500 mt-4">{data.checked}</p>
         </section>
