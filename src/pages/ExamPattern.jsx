@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { EXAM_PATTERNS, patternBySlug } from '../exam-patterns.js';
 import { guideFor } from '../exam-guides.js';
+import { CUTOFF_PAGES } from '../cutoff-pages.js';
 
 // Exam pattern pages. Only facts that the official notice states, plus a link to the practice sets
 // that already exist for that exam. Dates are included only where the advertisement is known.
@@ -9,6 +10,7 @@ export default function ExamPattern({ slug }) {
   const data = patternBySlug(slug);
   if (!data) return null;
   const others = EXAM_PATTERNS.filter((e) => e.slug !== slug);
+  const cut = CUTOFF_PAGES.find((c) => c.exam === data.exam);
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900 font-sans pt-12 pb-28 pl-4 pr-16 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
@@ -21,6 +23,7 @@ export default function ExamPattern({ slug }) {
         <div className="flex flex-wrap gap-3 mb-12">
           <Link to={'/learn/' + data.slug.replace('-exam-pattern', '')} className="inline-block rounded-xl bg-indigo-600 px-6 py-3 font-bold text-white hover:bg-indigo-700">Open the free practice sets</Link>
           <a href={data.source[0]} target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl border border-slate-300 px-6 py-3 font-bold text-slate-800 hover:border-indigo-500">{data.source[1]}</a>
+          {cut && <Link to={'/' + cut.slug} className="inline-block rounded-xl border border-slate-300 px-6 py-3 font-bold text-slate-800 hover:border-indigo-500">{data.exam} cut-off marks</Link>}
         </div>
 
         {data.papers.map((paper) => (
