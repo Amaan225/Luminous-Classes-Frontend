@@ -2,7 +2,10 @@ import React,{useLayoutEffect,useRef,useState} from 'react';
 
 // Hourglass loader by Peter Pong (LottieFiles, Lottie Simple License). lottie-web loads lazily, only while something is really loading.
 // One shared, cached load: remounting a loader (route change, account then catalog loading) reuses it, so there is no fallback-to-animation swap.
-let libP=null;const loadLib=()=>libP||(libP=Promise.all([import('lottie-web/build/player/lottie_light'),import('../loading-hourglass.json')]).then(([l,d])=>({lottie:l.default,data:d.default})).catch(e=>{libP=null;throw e}));
+// One retry before giving up: a chunk that failed on a flaky connection usually loads on the second try,
+// and a cached rejected promise would otherwise keep the fallback for the rest of the visit.
+const once=()=>Promise.all([import('lottie-web/build/player/lottie_light'),import('../loading-hourglass.json')]).then(([l,d])=>({lottie:l.default,data:d.default}));
+let libP=null;const loadLib=()=>libP||(libP=once().catch(()=>new Promise(r=>setTimeout(r,300)).then(once)).catch(e=>{libP=null;throw e}));
 let libR=null;loadLib().then(r=>{libR=r}).catch(()=>{});
 function Hourglass({size}){
  const ref=useRef(null);const [failed,setFailed]=useState(false);
