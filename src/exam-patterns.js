@@ -7,7 +7,7 @@ export const EXAM_PATTERNS = [
     h1: 'CTET exam pattern and free practice sets',
     title: 'CTET Exam Pattern, Paper 1 and 2, and Free Practice | Tutor49',
     description: 'CTET Paper 1 and Paper 2 pattern: 150 questions, 150 marks, 150 minutes, no negative marking, 60 per cent to qualify. Plus free CTET practice sets with answers explained.',
-    intro: 'The Central Teacher Eligibility Test is conducted by CBSE. Paper 1 is for teaching classes 1 to 5 and Paper 2 for classes 6 to 8. Both papers carry 150 questions and 150 marks in 150 minutes, with 1 mark per question and no negative marking. A candidate needs 60 per cent, which is 90 marks, to qualify; reserved categories need 55 per cent, which is 82 marks.',
+    intro: 'The Central Teacher Eligibility Test is conducted by CBSE. Paper 1 is for teaching classes 1 to 5 and Paper 2 for classes 6 to 8. Both papers carry 150 questions and 150 marks in 150 minutes, with 1 mark per question and no negative marking. A candidate needs 60 per cent, which is 90 marks, to pass. The CTET bulletin leaves any concession for SC, ST, OBC and differently abled candidates to the reservation policy of the school management, and it publishes no lower pass mark.',
     note: 'CBSE announces each CTET cycle separately. This page describes the pattern, not a date for the next cycle; check ctet.nic.in for that.',
     papers: [
       { name: 'Paper 1, classes 1 to 5', rows: [['Child Development and Pedagogy', 30], ['Language I', 30], ['Language II', 30], ['Mathematics', 30], ['Environmental Studies', 30]] },
@@ -18,7 +18,7 @@ export const EXAM_PATTERNS = [
     faqs: [
       ['Is there negative marking in CTET?', 'No. Each correct answer carries 1 mark and a wrong answer costs nothing, so attempt every question you can reason through.'],
       ['How many questions are in CTET Paper 2?', '150 questions in 150 minutes: 30 each for Child Development and Pedagogy, Language I and Language II, and 60 for either Mathematics and Science or Social Studies and Social Science.'],
-      ['What is the CTET qualifying mark?', '90 out of 150, which is 60 per cent, for the general category. Reserved categories need 82 out of 150, which is 55 per cent.'],
+      ['What is the CTET qualifying mark?', '90 out of 150, which is 60 per cent. The CTET September 2026 Information Bulletin quotes NCTE Notification No.76-4/2010/NCTE/Acad dated 11.02.2011: a person who scores 60 per cent or more is TET pass. It says school managements may give concessions to SC, ST, OBC and differently abled candidates under their own reservation policy, and it publishes no separate lower mark, so this page does not print one.'],
     ],
   },
   {

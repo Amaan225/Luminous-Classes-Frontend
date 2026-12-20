@@ -39,6 +39,9 @@ import UptetExamPattern from './pages/UptetExamPattern.jsx';
 import NotePage from './pages/NotePage.jsx';
 import { NOTE_PAGES } from './notes-pages.js';
 import ExamPatternPage from './pages/ExamPattern.jsx';
+import CutoffPage from './pages/CutoffPage.jsx';
+import { CUTOFF_PAGES } from './cutoff-pages.js';
+
 import { EXAM_PATTERNS } from './exam-patterns.js';
 import LocalityTuition from './pages/LocalityTuition.jsx';
 import { LOCALITIES } from './locality-data.js';
@@ -101,6 +104,9 @@ function App() {
           <Route path="/learn/:exam/:subject" element={<LearnSeoRoute />} />
           <Route path="/home-tuition-mawaiyya-lucknow" element={page('/home-tuition-mawaiyya-lucknow', <MawaiyyaTuition />)} />
           <Route path="/uptet-exam-pattern" element={page('/uptet-exam-pattern', <UptetExamPattern />)} />
+          {CUTOFF_PAGES.map((cut) => (
+            <Route key={cut.slug} path={'/' + cut.slug} element={page('/' + cut.slug, <CutoffPage slug={cut.slug} />)} />
+          ))}
           {EXAM_PATTERNS.map((paper) => (
             <Route key={paper.slug} path={'/' + paper.slug} element={page('/' + paper.slug, <ExamPatternPage slug={paper.slug} />)} />
           ))}

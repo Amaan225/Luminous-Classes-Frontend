@@ -4,6 +4,15 @@ import { EXAM_PATTERNS } from './exam-patterns.js';
 import { NOTE_PAGES } from './notes-pages.js';
 export const SITE = 'https://www.tutor49.in';
 export const routeMetadata = {
+  '/ctet-cutoff': {
+    title: 'CTET Qualifying Marks 2026: 60 Per Cent, 90 of 150 | Tutor49',
+    description: 'CTET qualifying marks: 60 per cent, which is 90 out of 150, quoted from the CTET September 2026 Information Bulletin. The bulletin publishes no separate reduced pass mark.',
+  },
+  '/ssc-cgl-cutoff': {
+    title: 'SSC CGL Cut Off Marks, 2025 and 2024 Cycles | Tutor49',
+    description: 'SSC CGL cut-off marks taken from the Commission result write-ups: the 2025 final write-up dated 14 May 2026 and the 2024 final write-up, each labelled with its cycle.',
+  },
+
   '/': {
     title: 'Tutor49 | Find Home Tutors in Lucknow',
     description: 'Connect with tutors for home tuition in Lucknow. Share the class, subjects, area and monthly budget with Tutor49.',
