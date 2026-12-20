@@ -34,5 +34,21 @@ export const CUTOFF_PAGES = [
     checked: 'Checked on 20 December 2026 against both write-ups on ssc.gov.in.',
     practice: [['/learn/ssc-cgl', 'Free SSC CGL practice sets'], ['/ssc-cgl-exam-pattern', 'SSC CGL exam pattern']],
   },
+  {
+    slug: 'ugc-net-cutoff',
+    exam: 'UGC NET',
+    h1: 'UGC NET cut-off marks',
+    title: 'UGC NET Cut Off Marks, June 2026 Cycle | Tutor49',
+    description: 'UGC NET June 2026 cut-off marks for Sociology, Commerce and English, category wise, taken from the NTA notice dated 17 September 2026.',
+    intro: 'NTA publishes UGC NET cut-offs subject by subject and category by category after each cycle, and it publishes three separate lists: Junior Research Fellowship, Assistant Professor, and admission to PhD only. The cut-off for one list is not the cut-off for another, so a single figure for a subject is meaningless without saying which list it belongs to.',
+    note: 'The notice this page draws from covers Sociology, Commerce and English. NTA publishes the remaining subjects in the full document linked below; those are not reproduced here because they were not in the notice we could read.',
+    tables: [
+      { name: 'UGC NET June 2026, examination held 9 and 10 September 2026: cut-off marks', head: ['Subject', 'Category', 'JRF cut-off', 'Assistant Professor cut-off', 'PhD only cut-off'], rows: [["Sociology", "UR", "232", "206", "174"], ["Sociology", "OBC (NCL)", "222", "184", "154"], ["Sociology", "EWS", "224", "184", "146"], ["Sociology", "SC", "210", "168", "140"], ["Sociology", "ST", "200", "164", "142"], ["Commerce", "UR", "210", "182", "160"], ["Commerce", "OBC (NCL)", "198", "166", "146"], ["Commerce", "EWS", "200", "166", "142"], ["Commerce", "SC", "186", "156", "138"], ["Commerce", "ST", "182", "152", "136"], ["English", "UR", "226", "198", "172"], ["English", "OBC (NCL)", "214", "180", "156"], ["English", "EWS", "216", "176", "150"], ["English", "SC", "202", "166", "146"], ["English", "ST", "198", "164", "144"]] },
+    ],
+    source: ['https://nta.gov.in/cms/uploads/Notice_20260917235839_27f7784ab4.pdf', 'NTA notice, subject and category wise cut-off marks, 17 September 2026'],
+    source2: ['https://ugcnet.nta.nic.in/document/ugc-net-exam-june-2026-84-subjects-category-wise-cut-off-marks/', 'UGC NET June 2026, all 84 subjects, on ugcnet.nta.nic.in'],
+    checked: 'Checked on 20 December 2026 against the NTA notice on nta.gov.in.',
+    practice: [['/learn/ugc-net', 'Free UGC NET practice sets'], ['/ugc-net-exam-pattern', 'UGC NET exam pattern']],
+  },
 ];
 export const cutoffBySlug = (slug) => CUTOFF_PAGES.find((p) => p.slug === slug);
