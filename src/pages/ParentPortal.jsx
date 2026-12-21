@@ -2,7 +2,7 @@ import LoadingState from '../components/LoadingState';
 import SiteThemeButton from '../components/SiteThemeButton';
 import React, { useState } from 'react';
 import axios from 'axios';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ShieldCheck, UserCheck, Sparkles, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { ParentChildFigure, ShieldDoodle } from '../components/Doodles';
 
@@ -231,6 +231,17 @@ function ParentPortal() {
               <h3 className="text-lg font-bold text-slate-900 mb-2">Tutor admin review</h3>
               <p className="text-sm text-slate-600 leading-relaxed">Tutors need admin approval before purchasing contact access. Discuss qualifications and suitability before agreeing to tuition.</p>
               <ShieldDoodle className="absolute -bottom-3 -right-3 w-20 h-20 text-emerald-200/70" />
+            </div>
+            <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+              <h3 className="text-lg font-bold text-slate-900 mb-2">Areas we take requirements from</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">Parents post from across Lucknow. If you are in one of these areas, the page for it explains how to describe the address so a tutor can judge the journey:</p>
+              <ul className="mt-3 flex flex-wrap gap-2 text-sm font-semibold">
+                <li><Link to="/home-tuition-gomti-nagar-lucknow" className="text-indigo-600 underline">Gomti Nagar</Link></li>
+                <li><Link to="/home-tuition-indira-nagar-lucknow" className="text-indigo-600 underline">Indira Nagar</Link></li>
+                <li><Link to="/home-tuition-aliganj-lucknow" className="text-indigo-600 underline">Aliganj</Link></li>
+                <li><Link to="/home-tuition-hazratganj-lucknow" className="text-indigo-600 underline">Hazratganj</Link></li>
+                <li><Link to="/home-tuition-mawaiyya-lucknow" className="text-indigo-600 underline">Mawaiyya</Link></li>
+              </ul>
             </div>
             <div className="bg-indigo-600 rounded-3xl p-6 shadow-md text-white relative overflow-hidden">
               <div className="absolute top-0 right-0 p-4 opacity-10">

@@ -507,6 +507,14 @@ function LandingPage() {
           <div className="border-t border-slate-800 pt-10 mt-10 flex flex-col md:flex-row justify-between items-center gap-6">
             <p className="text-sm font-medium">© 2026. Empowering Students in Lucknow.</p>
             
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-bold uppercase tracking-widest text-slate-400">
+              <Link to="/home-tuition-gomti-nagar-lucknow" className="hover:text-white transition-colors">Gomti Nagar</Link>
+              <Link to="/home-tuition-indira-nagar-lucknow" className="hover:text-white transition-colors">Indira Nagar</Link>
+              <Link to="/home-tuition-aliganj-lucknow" className="hover:text-white transition-colors">Aliganj</Link>
+              <Link to="/home-tuition-hazratganj-lucknow" className="hover:text-white transition-colors">Hazratganj</Link>
+              <Link to="/ctet-exam-pattern" className="hover:text-white transition-colors">CTET pattern</Link>
+              <Link to="/ssc-chsl-exam-pattern" className="hover:text-white transition-colors">SSC CHSL pattern</Link>
+            </div>
             <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-bold uppercase tracking-widest">
               
               <Link to="/home-tuition-mawaiyya-lucknow" className="hover:text-white transition-colors">Home tuition in Mawaiyya</Link>

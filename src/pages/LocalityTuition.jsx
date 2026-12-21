@@ -10,6 +10,7 @@ export default function LocalityTuition({ slug }) {
     ['Is posting a parent requirement free?', 'Yes. Parents submit a requirement for free. Tutor registration and contact-unlock charges are separate, and for a requirement posted online the parent and tutor agree the tuition fee directly.'],
     ['Will I get a tutor in ' + place.area + '?', 'Posting does not guarantee a tutor. A match depends on the class, the subject, the travel distance and the hours a tutor can keep in ' + place.area + ', so the more precisely you describe the requirement, the easier it is to answer.'],
     ['What should I write in the requirement?', 'The class and board, the subjects, your exact locality or nearest landmark in ' + place.area + ', the days and time window you can hold, and a monthly budget. Keep a child\'s full address and other private details out of the public description and share them privately later.'],
+    place.extra,
     ['How is the fee decided?', 'The parent and the tutor agree the fee directly. It depends on the class, subjects, how often lessons happen, travel and the tutor. This page does not quote a local market price.'],
   ];
   return (
