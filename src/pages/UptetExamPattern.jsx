@@ -20,7 +20,7 @@ const faqs = [
   ['How many questions are there in UPTET Paper 1?', 'Paper 1 has 150 questions worth 150 marks: 30 each from Child Development and Pedagogy, Language I, Language II, Mathematics and Environmental Studies. Every question carries 1 mark and there is no negative marking. The paper runs for 150 minutes.'],
   ['Is there negative marking in UPTET?', 'No. The pattern in Advertisement No. 10/2026 carries 1 mark for a correct answer and no deduction for a wrong answer, so it is worth attempting every question you can reason through.'],
   ['What is the UPTET 2027 exam date?', 'Advertisement No. 10/2026 lists 26 and 27 February 2027 as the exam dates, with the application window from 24 November to 23 December 2026. Dates can move, so confirm on the official UPESSC site before you plan around them.'],
-  ['Does Tutor49 have UPTET practice sets?', 'Yes. Two free timed sets are live, Mathematics and Child Development and Pedagogy, both in the Paper 1 shape of 30 questions in 30 minutes with no negative marking. More sets will be added as they are written.'],
+  ['Does Tutor49 have UPTET practice sets?', 'Yes. Free timed sets are live for both papers, across seven subjects, including a 150-question full mock for each paper. The sectional sets use 30 questions in 30 minutes with no negative marking, and the full mocks use the real 150 questions in 150 minutes. The complete list is on the UPTET practice page.'],
   ['Is this page official?', 'No. Tutor49 is not connected to UPESSC or the UPTET. This page summarises the published pattern and links to free practice. Always read the official advertisement for eligibility, fees and dates.'],
 ];
 
@@ -89,8 +89,10 @@ export default function UptetExamPattern() {
             The free sets on Tutor49 use 30 questions in 30 minutes, which is the sectional size of the real paper, not the full 150-minute sitting. Answers and explanations appear after you submit. You need a free account to open a set, and your attempts are saved to it.
           </p>
           <ul className="list-disc pl-6 space-y-2 text-slate-700 leading-relaxed">
-            <li><Link to="/learn/uptet/mathematics" className="text-indigo-600 underline">UPTET Paper 1 Mathematics practice</Link></li>
-            <li><Link to="/learn/uptet/child-development-and-pedagogy" className="text-indigo-600 underline">UPTET Paper 1 Child Development and Pedagogy practice</Link></li>
+            <li><Link to="/learn/uptet" className="text-indigo-600 underline">All UPTET practice sets</Link>, both papers, every subject, with the two 150-question full mocks</li>
+            <li><Link to="/learn/uptet/mathematics" className="text-indigo-600 underline">UPTET Mathematics practice</Link></li>
+            <li><Link to="/learn/uptet/child-development-and-pedagogy" className="text-indigo-600 underline">UPTET Child Development and Pedagogy practice</Link></li>
+            <li><Link to="/learn/uptet/environmental-studies" className="text-indigo-600 underline">UPTET Environmental Studies practice</Link></li>
             <li><Link to="/learn/ctet" className="text-indigo-600 underline">CTET practice sets</Link>, which use the same TET subjects and a 150-question full paper</li>
             <li><Link to="/learn" className="text-indigo-600 underline">All exams and subjects on Tutor49</Link></li>
           </ul>
