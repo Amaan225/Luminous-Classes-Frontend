@@ -39,12 +39,11 @@ import UptetExamPattern from './pages/UptetExamPattern.jsx';
 import NotePage from './pages/NotePage.jsx';
 import { NOTE_PAGES } from './notes-pages.js';
 import ExamPatternPage from './pages/ExamPattern.jsx';
+import HomeTuitionLucknow from './pages/HomeTuitionLucknow.jsx';
 import CutoffPage from './pages/CutoffPage.jsx';
 import { CUTOFF_PAGES } from './cutoff-pages.js';
 
 import { EXAM_PATTERNS } from './exam-patterns.js';
-import LocalityTuition from './pages/LocalityTuition.jsx';
-import { LOCALITIES } from './locality-data.js';
 import { routeMetadata } from './routeMetadata.js';
 const AdminPortal = React.lazy(() => import('./pages/AdminPortal'));
 const LearnerDashboardPreview = React.lazy(() => import('./pages/LearnerDashboardPreview'));
@@ -113,9 +112,7 @@ function App() {
           {NOTE_PAGES.map((note) => (
             <Route key={note.slug} path={'/notes/' + note.slug} element={page('/notes/' + note.slug, <NotePage slug={note.slug} />)} />
           ))}
-          {LOCALITIES.map((place) => (
-            <Route key={place.slug} path={'/' + place.slug} element={page('/' + place.slug, <LocalityTuition slug={place.slug} />)} />
-          ))}
+          <Route path="/home-tuition-lucknow" element={page('/home-tuition-lucknow', <HomeTuitionLucknow />)} />
           <Route path="/terms" element={page('/terms', <Terms />)} />
           <Route path="/privacy" element={page('/privacy', <Privacy />)} />
           <Route path="/privacy-policy" element={page('/privacy', <Privacy />)} />

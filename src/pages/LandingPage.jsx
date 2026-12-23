@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { GraduationCap, Wallet, Zap, ChevronDown, Star, Quote, Menu, X, ArrowRight } from 'lucide-react';
 import { Phone, Mail, MessageCircle } from 'lucide-react';
-import { LOCALITIES } from '../locality-data.js';
+import { AREAS } from '../locality-data.js';
 
 function LandingPage() {
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
@@ -498,9 +498,10 @@ function LandingPage() {
             <div className="mb-8">
               <p className="text-sm font-bold uppercase tracking-widest text-slate-400 mb-3">Home tuition by area in Lucknow</p>
               <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold">
-                {LOCALITIES.map((place) => (
-                  <Link key={place.slug} to={'/' + place.slug} className="hover:text-white transition-colors">{place.area}</Link>
+                {AREAS.map((place) => (
+                  <Link key={place.key} to={'/home-tuition-lucknow#' + place.key} className="hover:text-white transition-colors">{place.area}</Link>
                 ))}
+                <Link to="/home-tuition-lucknow" className="hover:text-white transition-colors">All areas</Link>
               </div>
             </div>
 
@@ -508,10 +509,7 @@ function LandingPage() {
             <p className="text-sm font-medium">© 2026. Empowering Students in Lucknow.</p>
             
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-bold uppercase tracking-widest text-slate-400">
-              <Link to="/home-tuition-gomti-nagar-lucknow" className="hover:text-white transition-colors">Gomti Nagar</Link>
-              <Link to="/home-tuition-indira-nagar-lucknow" className="hover:text-white transition-colors">Indira Nagar</Link>
-              <Link to="/home-tuition-aliganj-lucknow" className="hover:text-white transition-colors">Aliganj</Link>
-              <Link to="/home-tuition-hazratganj-lucknow" className="hover:text-white transition-colors">Hazratganj</Link>
+              <Link to="/home-tuition-lucknow" className="hover:text-white transition-colors">Home tuition by area</Link>
               <Link to="/ctet-exam-pattern" className="hover:text-white transition-colors">CTET pattern</Link>
               <Link to="/ssc-chsl-exam-pattern" className="hover:text-white transition-colors">SSC CHSL pattern</Link>
             </div>

@@ -104,6 +104,26 @@
   ],
   "redirects": [
     {
+      "source": "/home-tuition-gomti-nagar-lucknow",
+      "destination": "/home-tuition-lucknow",
+      "permanent": true
+    },
+    {
+      "source": "/home-tuition-indira-nagar-lucknow",
+      "destination": "/home-tuition-lucknow",
+      "permanent": true
+    },
+    {
+      "source": "/home-tuition-aliganj-lucknow",
+      "destination": "/home-tuition-lucknow",
+      "permanent": true
+    },
+    {
+      "source": "/home-tuition-hazratganj-lucknow",
+      "destination": "/home-tuition-lucknow",
+      "permanent": true
+    },
+    {
       "source": "/learn/ssc-cgl/general-studies-gs",
       "destination": "/learn/ssc-cgl/general-awareness",
       "statusCode": 301

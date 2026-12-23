@@ -1,5 +1,4 @@
 // Shared by the initial HTML build and client-side navigation.
-import { LOCALITIES } from './locality-data.js';
 import { EXAM_PATTERNS } from './exam-patterns.js';
 import { NOTE_PAGES } from './notes-pages.js';
 export const SITE = 'https://www.tutor49.in';
@@ -45,6 +44,10 @@ export const routeMetadata = {
     title: 'UPTET 2026-27 Exam Pattern, Dates and Free Practice | Tutor49',
     description: 'UPTET Paper 1 and Paper 2 pattern: 150 questions, 150 marks, 150 minutes, no negative marking. Exam 26 and 27 February 2027 per Advertisement No. 10/2026, plus free practice sets.',
   },
+  '/home-tuition-lucknow': {
+    title: 'Home Tuition in Lucknow, Area by Area | Tutor49',
+    description: 'Home tuition in Lucknow across Gomti Nagar, Indira Nagar, Aliganj, Hazratganj, Alambagh, Krishna Nagar, Vibhuti Khand and Singar Nagar. How to describe your area so a tutor can judge the journey.',
+  },
   '/terms': {
     title: 'Terms and Conditions | Tutor49',
     description: 'Terms and conditions for using Tutor49.',
@@ -55,10 +58,6 @@ export const routeMetadata = {
   },
 };
 
-// Area-level parent landing pages, one route per locality the team serves.
-for (const place of LOCALITIES) {
-  routeMetadata['/' + place.slug] = { title: place.title, description: place.description };
-}
 
 // Exam pattern pages that sit beside the practice sets.
 for (const paper of EXAM_PATTERNS) {
