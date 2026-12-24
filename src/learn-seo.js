@@ -34,6 +34,8 @@ export function buildLearnRoutes(catalog){
    // People search "mock test" and "practice set" about equally, so the title carries both, strongest phrasing first
    // and the longest that still fits 62 characters wins.
    const titles=[label+' Mock Test with Answers | Tutor49',label+' Mock Test - Free Practice Set | Tutor49',label+' Mock Test | Tutor49',label+' Free Practice Set | Tutor49'];
+   // A page with notes and no tests has no mock test to promise; name what is actually there.
+   const noteTitles=[label+' Study Notes | Tutor49',label+' Free Study Notes | Tutor49',label+' Notes | Tutor49'];
    const subjectsCovered=subject?'':new Set(q.flatMap(x=>x.subjects||[])).size;
    let description=c?'Free '+label+' practice set: '+c+' timed mock '+(c===1?'test':'tests')+(subjectsCovered>1?' across '+subjectsCovered+' subjects':'')+', with answers explained after you submit. Not an official exam.':lead+' for '+label+' on Tutor49. Not an official exam.';
    // UPTET has two cycles both called UPTET 2026, so the copy names the advertisement and the exam date instead of a bare year.
@@ -41,7 +43,7 @@ export function buildLearnRoutes(catalog){
    // CTET's Child Development and Pedagogy syllabus is identical in both papers; the only difference is the heading.
    // Say so on the subject page, or a Paper II candidate reads "Primary School Child" and thinks the notes are not for them.
    if(exam==='CTET'&&subject==='Child Development and Pedagogy')description+=' The notes here serve both papers: the syllabus is the same in Paper I and Paper II, the only difference being the heading, Primary School Child in Paper I and Elementary School Child in Paper II.';
-   const title=exam==='UPTET'&&!subject?(['UPTET (UP-TET) Practice Set - Free Mock Test | Tutor49','UPTET (UP-TET) Free Practice Set | Tutor49'].find(t=>t.length<=62)||'UPTET (UP-TET) Practice Set | Tutor49'):titles.find(t=>t.length<=62)||titles[titles.length-1];
+   const title=!c?(noteTitles.find(t=>t.length<=62)||noteTitles[noteTitles.length-1]):(exam==='UPTET'&&!subject?(['UPTET (UP-TET) Practice Set - Free Mock Test | Tutor49','UPTET (UP-TET) Free Practice Set | Tutor49'].find(t=>t.length<=62)||'UPTET (UP-TET) Practice Set | Tutor49'):(titles.find(t=>t.length<=62)||titles[titles.length-1]));
    return {path,exam,subject:subject||'',title,description,items:[...q.map(x=>item(x,'quiz')),...n.map(x=>item(x,'note'))],updatedAt:[...q,...n].map(x=>x.updatedAt||'').sort().pop()||''}};
   routes.push(mk(base,'',qs,ns));
   const alias=SECTION_ALIAS[exam]||{};
