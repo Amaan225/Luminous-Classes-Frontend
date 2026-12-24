@@ -395,13 +395,14 @@ export const EXAM_GUIDES = {
     ],
   },
   'UPTET': {
-    source: 'UPESSC Advertisement No. 10/2026, as summarised on the official UPESSC site',
-    checked: '19 December 2026',
+    source: 'UPESSC Advertisement No. 10/2026, published 24.11.2026, sections 9-1, 9-2 and 10',
+    checked: '24 December 2026',
     facts: [
       ['Questions', '150 in each paper'],
       ['Marks', '150, at 1 mark per question'],
       ['Time', '150 minutes'],
       ['Negative marking', 'none'],
+      ['Answer sheet', 'OMR: answers marked with a black ball-point pen, and a second mark or any correction fluid invalidates the sheet'],
       ['Exam dates', '26 and 27 February 2027'],
       ['Application window', '24 November to 23 December 2026'],
     ],
