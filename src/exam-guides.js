@@ -351,7 +351,7 @@ export const EXAM_GUIDES = {
         ['Paper 1, classes 1 to 5', 'Environmental Studies', '30'],
         ['Paper 2, classes 6 to 8', 'Child Development and Pedagogy', '30'],
         ['Paper 2, classes 6 to 8', 'Language 1', '30'],
-        ['Paper 2, classes 6 to 8', 'Language 2', '30'],
+        ['Paper 2, classes 6 to 8', 'Language 2, English, Urdu or Sanskrit', '30'],
         ['Paper 2, classes 6 to 8', 'Mathematics and Science, or Social Studies and Social Science', '60'],
       ],
       note: 'One 150-minute sitting per paper with no separate timer for any section, and no penalty for a wrong answer, so the only way to lose marks is to leave questions blank.',
@@ -412,7 +412,7 @@ export const EXAM_GUIDES = {
       rows: [
         ['Paper 1, classes 1 to 5', 'Child Development and Pedagogy', '30'],
         ['Paper 1, classes 1 to 5', 'Language 1, Hindi', '30'],
-        ['Paper 1, classes 1 to 5', 'Language 2, English', '30'],
+        ['Paper 1, classes 1 to 5', 'Language 2, English, Urdu or Sanskrit', '30'],
         ['Paper 1, classes 1 to 5', 'Mathematics', '30'],
         ['Paper 1, classes 1 to 5', 'Environmental Studies', '30'],
         ['Paper 2, classes 6 to 8', 'Child Development and Pedagogy', '30'],
@@ -435,8 +435,8 @@ export const EXAM_GUIDES = {
       },
     },
     howTo: [
-      'A 30-question section in 30 minutes is the practice unit, because the real paper gives 150 minutes for five such sections.',
-      'Take the full 150-question paper at least once before February: three hours of continuous attention is the part candidates underestimate, and with no negative marking there is no reason to leave anything blank.',
+      'A 30-question section in 30 minutes is the practice unit: it is the pace of the real paper, 150 questions in 150 minutes.',
+      'Take the full 150-question paper at least once before February: two and a half hours of continuous attention is the part candidates underestimate, and with no negative marking there is no reason to leave anything blank.',
     ],
     faqs: [
       ['How many questions are in UPTET Paper 1?', '150 questions carrying 150 marks in 150 minutes: 30 each from child development and pedagogy, language 1, language 2, mathematics and environmental studies.'],
