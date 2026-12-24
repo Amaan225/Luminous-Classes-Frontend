@@ -21,9 +21,12 @@ export function profileLink(exam,subject){return '/learn?stage=exam&target='+enc
 export function buildLearnRoutes(catalog){
  const quizzes=(catalog?.quizzes||[]).filter(q=>q.published!==false&&q.levels?.includes('exam'));
  const notes=(catalog?.notes||[]).filter(n=>n.published!==false&&n.levels?.includes('exam'));
+ // Notes are numbered by their author; learners expect Note 1 above Note 2, so order by that number, not by update time.
+ const noteNo=x=>{const m=String(x?.title||'').match(/(\d+)\s*$/);return m?+m[1]:Number.MAX_SAFE_INTEGER};
+ const byNoteNo=(a,b)=>noteNo(a)-noteNo(b)||String(a?.title||'').localeCompare(String(b?.title||''));
  const routes=[];
  for(const exam of examTargets){
-  const qs=quizzes.filter(q=>q.targets?.includes(exam)),ns=notes.filter(n=>n.targets?.includes(exam));
+  const qs=quizzes.filter(q=>q.targets?.includes(exam)),ns=notes.filter(n=>n.targets?.includes(exam)).sort(byNoteNo);
   if(!qs.length&&!ns.length)continue;
   const base='/learn/'+slugify(exam);
   const mk=(path,subject,q,n)=>{const c=q.length,label=subject?exam+' '+subject:exam;const lead=c?c+' timed practice '+(c===1?'test':'tests'):n.length+' '+(n.length===1?'note':'notes');
