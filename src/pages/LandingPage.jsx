@@ -5,6 +5,22 @@ import { GraduationCap, Wallet, Zap, ChevronDown, Star, Quote, Menu, X, ArrowRig
 import { Phone, Mail, MessageCircle } from 'lucide-react';
 import { AREAS } from '../locality-data.js';
 
+// Where the learner button lands. A visitor who has used the learn portal before gets their own exam's public
+// practice page; everyone else gets the exam most search traffic arrives for (Search Console, 28 days to 28 Dec 2026,
+// /learn/ssc-chsl at 455 impressions). The hub is skipped because it opens on a sign-in card, which is where homepage
+// visitors were leaving. Only exams with a published page are honoured, so the button can never land on an empty page.
+const LEARN_EXAMS = ['SSC CGL', 'SSC CHSL', 'SSC MTS', 'SSC GD', 'RRB NTPC', 'IBPS PO', 'UGC NET', 'CTET', 'UPTET'];
+const LEARN_FALLBACK = '/learn/ssc-chsl';
+function learnerHref() {
+  try {
+    const p = JSON.parse(localStorage.getItem('t49-learn-profile-v1') || 'null');
+    if (p && p.level === 'exam' && LEARN_EXAMS.includes(p.target)) {
+      return '/learn/' + p.target.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+  } catch { /* storage blocked or unreadable: fall through to the default exam */ }
+  return LEARN_FALLBACK;
+}
+
 function LandingPage() {
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -197,7 +213,7 @@ function LandingPage() {
           </h1>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 w-full max-w-5xl mb-16">
-            <Link to="/learn" className="bg-black text-amber-400 border-2 border-amber-500 rounded-2xl py-6 px-8 font-semibold hover:bg-slate-900 hover:border-amber-400 transition-colors"><div className="text-2xl md:text-3xl font-bold mb-1.5 text-amber-400">I am a learner</div><div className="text-emerald-400 text-sm md:text-base font-semibold">Free mocks and notes</div></Link>
+            <Link to={learnerHref()} className="bg-black text-amber-400 border-2 border-amber-500 rounded-2xl py-6 px-8 font-semibold hover:bg-slate-900 hover:border-amber-400 transition-colors"><div className="text-2xl md:text-3xl font-bold mb-1.5 text-amber-400">I am a learner</div><div className="text-emerald-400 text-sm md:text-base font-semibold">Free mocks and notes</div></Link>
 
             <Link 
               to="/tutor" 
