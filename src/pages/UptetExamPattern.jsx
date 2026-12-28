@@ -93,6 +93,8 @@ export default function UptetExamPattern() {
             <li><Link to="/learn/uptet/mathematics" className="text-indigo-600 underline">UPTET Mathematics practice</Link></li>
             <li><Link to="/learn/uptet/child-development-and-pedagogy" className="text-indigo-600 underline">UPTET Child Development and Pedagogy practice</Link></li>
             <li><Link to="/learn/uptet/environmental-studies" className="text-indigo-600 underline">UPTET Environmental Studies practice</Link></li>
+            <li><Link to="/learn/uptet/hindi-language-i" className="text-indigo-600 underline">UPTET Hindi Language I practice</Link></li>
+            <li><Link to="/learn/uptet/social-studies" className="text-indigo-600 underline">UPTET Social Studies notes</Link></li>
             <li><Link to="/learn/ctet" className="text-indigo-600 underline">CTET practice sets</Link>, which use the same TET subjects and a 150-question full paper</li>
             <li><Link to="/learn" className="text-indigo-600 underline">All exams and subjects on Tutor49</Link></li>
           </ul>

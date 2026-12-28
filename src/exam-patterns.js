@@ -5,8 +5,8 @@ export const EXAM_PATTERNS = [
     slug: 'ctet-exam-pattern',
     exam: 'CTET',
     h1: 'CTET exam pattern and free practice sets',
-    title: 'CTET Exam Pattern, Paper 1 and 2, and Free Practice | Tutor49',
-    description: 'CTET Paper 1 and Paper 2 pattern: 150 questions, 150 marks, 150 minutes, no negative marking, 60 per cent to qualify. Plus free CTET practice sets with answers explained.',
+    title: 'CTET Exam Pattern: 150 Questions in 150 Minutes | Tutor49',
+    description: 'CTET Paper 1 and Paper 2: 150 questions, 150 marks, 150 minutes, no negative marking, 90 marks (60 per cent) to qualify. Section-wise counts and free practice sets.',
     intro: 'The Central Teacher Eligibility Test is conducted by CBSE. Paper 1 is for teaching classes 1 to 5 and Paper 2 for classes 6 to 8. Both papers carry 150 questions and 150 marks in 150 minutes, with 1 mark per question and no negative marking. A candidate needs 60 per cent, which is 90 marks, to pass. The CTET bulletin leaves any concession for SC, ST, OBC and differently abled candidates to the reservation policy of the school management, and it publishes no lower pass mark.',
     note: 'CBSE announces each CTET cycle separately. This page describes the pattern, not a date for the next cycle; check ctet.nic.in for that.',
     papers: [
@@ -74,7 +74,7 @@ const SIX = {
     intro: 'The SSC MTS (Non-Technical) paper is sat in two sessions on the same day. Session 1 is numerical and mathematical ability plus reasoning, 40 questions at 3 marks each. Session 2 is general awareness plus English language and comprehension, 50 questions at 3 marks each. Each session runs 45 minutes and there is no negative marking in Session 1. Every number here comes from the SSC scheme of examination, checked on 19 December 2026.',
     note: 'Session 2 carries a penalty for wrong answers, and its exact rule is set in the current notice on ssc.gov.in. SSC publishes examination dates separately from the scheme.',
     papers: [paper('SSC MTS', 'Session 1 and Session 2, computer-based', (r) => r[0] + ': ' + r[1])],
-    practice: [['/learn/ssc-mts', 'All SSC MTS practice sets'], ['/learn/ssc-mts/quantitative-aptitude', 'SSC MTS Quantitative Aptitude']],
+    practice: [['/learn/ssc-mts', 'All SSC MTS practice sets'], ['/learn/ssc-mts/quantitative-aptitude', 'SSC MTS Quantitative Aptitude'], ['/learn/ssc-mts/reasoning', 'SSC MTS Reasoning'], ['/learn/ssc-mts/english', 'SSC MTS English Language and Comprehension'], ['/learn/ssc-mts/general-awareness', 'SSC MTS General Awareness']],
   },
   'SSC GD': {
     slug: 'ssc-gd-exam-pattern',
@@ -84,7 +84,7 @@ const SIX = {
     intro: 'The SSC GD Constable computer-based examination is one paper of 80 questions carrying 160 marks in 60 minutes. Four parts of 20 questions carry 40 marks each: general intelligence and reasoning, general knowledge and general awareness, elementary mathematics, and English or Hindi. A wrong answer costs 0.25. Every number here comes from the SSC notice for Constable (GD) 2026, checked on 19 December 2026.',
     note: 'Clearing the paper is one stage. The physical standard test, physical efficiency test, medical examination and document verification follow, and the physical tests are run by the CAPFs.',
     papers: [paper('SSC GD', 'Computer-based examination')],
-    practice: [['/learn/ssc-gd', 'All SSC GD practice sets'], ['/learn/ssc-gd/quantitative-aptitude', 'SSC GD Elementary Mathematics']],
+    practice: [['/learn/ssc-gd', 'All SSC GD practice sets'], ['/learn/ssc-gd/quantitative-aptitude', 'SSC GD Elementary Mathematics'], ['/learn/ssc-gd/reasoning', 'SSC GD General Intelligence and Reasoning'], ['/learn/ssc-gd/english', 'SSC GD English'], ['/learn/ssc-gd/general-awareness', 'SSC GD General Knowledge and General Awareness']],
   },
   'RRB NTPC': {
     slug: 'rrb-ntpc-exam-pattern',
@@ -104,7 +104,7 @@ const SIX = {
     intro: 'The IBPS PO preliminary examination has 100 questions carrying 100 marks in 60 minutes, split into three separately timed tests: English Language 30 questions in 20 minutes, Quantitative Aptitude 35 questions in 20 minutes, and Reasoning Ability 35 questions in 20 minutes. A wrong answer costs one fourth of the marks assigned to that question, and there is a minimum cut-off in each test as well as an overall one. Every number here comes from the IBPS notification for CRP PO/MT-XVI, checked on 19 December 2026.',
     note: 'Each test is locked when its 20 minutes end, so minutes cannot be carried between tests. Prelims is followed by the main examination and then the interview.',
     papers: [paper('IBPS PO', 'Preliminary examination, separately timed tests', (r) => r[0] + ' (' + r[3] + ')')],
-    practice: [['/learn/ibps-po', 'All IBPS PO practice sets'], ['/learn/ibps-po/quantitative-aptitude', 'IBPS PO Quantitative Aptitude']],
+    practice: [['/learn/ibps-po', 'All IBPS PO practice sets'], ['/learn/ibps-po/quantitative-aptitude', 'IBPS PO Quantitative Aptitude'], ['/learn/ibps-po/reasoning', 'IBPS PO Reasoning Ability']],
   },
   'UGC NET': {
     slug: 'ugc-net-exam-pattern',

@@ -17,6 +17,17 @@ const SECTION_ALIAS={
 // The public sample is the first ten questions of a set, printed on the page before sign-in. It rides the catalog, so the
 // page can render it in the served HTML; the full set still needs a sign-in.
 export function samplesFromCatalog(catalog){const out={};for(const q of catalog?.quizzes||[]){if(q&&typeof q.id==='string'&&Array.isArray(q.sample)&&q.sample.length)out[q.id]=q.sample}return out}
+// Titles written for the questions these pages already rank for but get no clicks on (Search Console, 28 days to
+// 28 Dec 2026). The strongest cluster is "how many questions": "ssc chsl total questions", "how many questions are
+// there in ssc chsl" and "chsl total questions" all land here with zero clicks, so each title answers the question with
+// the number the official pattern prints and then offers the free set. The facts are the same ones exam-patterns.js
+// prints on the pattern page, so a title can never claim a number the page does not show.
+const QUERY_COPY={
+ '/learn/ssc-chsl':{title:'SSC CHSL: 100 Questions in 60 Minutes, Free Mocks | Tutor49',description:'SSC CHSL Tier 1 has 100 questions in 60 minutes for 200 marks, 25 in each of four sections, and 0.50 is cut for a wrong answer. Free timed mocks with answers explained.'},
+ '/learn/rrb-ntpc':{title:'RRB NTPC: 100 Questions in 90 Minutes, Free Mocks | Tutor49',description:'RRB NTPC CBT 1 has 100 questions in 90 minutes, 1 mark each, and a third of a mark is cut for a wrong answer. Free timed mocks with answers explained after you submit.'},
+ '/learn/ctet':{title:'CTET: 150 Questions in 150 Minutes, Free Mocks | Tutor49',description:'CTET Paper 1 and Paper 2 each have 150 questions in 150 minutes for 150 marks, no negative marking, and 90 marks to qualify. Free timed mocks with answers explained.'},
+ '/learn/ssc-chsl/english':{title:'SSC CHSL English: 25 Questions, Free Mock Tests | Tutor49',description:'SSC CHSL Tier 1 English Language is 25 of the paper\u2019s 100 questions, 2 marks each with 0.50 cut for a wrong answer. Free sectional mocks with answers explained.'},
+};
 export function profileLink(exam,subject){return '/learn?stage=exam&target='+encodeURIComponent(exam)+'&subject='+encodeURIComponent(subject||WHOLE_EXAM)+'&view=quizzes'}
 export function buildLearnRoutes(catalog){
  const quizzes=(catalog?.quizzes||[]).filter(q=>q.published!==false&&q.levels?.includes('exam'));
@@ -44,7 +55,8 @@ export function buildLearnRoutes(catalog){
    // Say so on the subject page, or a Paper II candidate reads "Primary School Child" and thinks the notes are not for them.
    if(exam==='CTET'&&subject==='Child Development and Pedagogy')description+=' The notes here serve both papers: the syllabus is the same in Paper I and Paper II, the only difference being the heading, Primary School Child in Paper I and Elementary School Child in Paper II.';
    const title=!c?(noteTitles.find(t=>t.length<=62)||noteTitles[noteTitles.length-1]):(exam==='UPTET'&&!subject?(['UPTET (UP-TET) Practice Set - Free Mock Test | Tutor49','UPTET (UP-TET) Free Practice Set | Tutor49'].find(t=>t.length<=62)||'UPTET (UP-TET) Practice Set | Tutor49'):(titles.find(t=>t.length<=62)||titles[titles.length-1]));
-   return {path,exam,subject:subject||'',title,description,items:[...q.map(x=>item(x,'quiz')),...n.map(x=>item(x,'note'))],updatedAt:[...q,...n].map(x=>x.updatedAt||'').sort().pop()||''}};
+   const copy=QUERY_COPY[path];
+   return {path,exam,subject:subject||'',title:copy?copy.title:title,description:copy?copy.description:description,items:[...q.map(x=>item(x,'quiz')),...n.map(x=>item(x,'note'))],updatedAt:[...q,...n].map(x=>x.updatedAt||'').sort().pop()||''}};
   routes.push(mk(base,'',qs,ns));
   const alias=SECTION_ALIAS[exam]||{};
   const pages=[];

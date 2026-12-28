@@ -24,6 +24,7 @@ export function LearnSeoLinks(){
   <p className="learn-small">{routes.length} pages of free timed practice, written for the exam pattern each one names. Every set shows the answers after you submit.</p>
   <ul className="learn-index">{exams.map(r=>{const subs=routes.filter(x=>x.exam===r.exam&&x.subject);return <li key={r.path}>
    <a href={r.path}>{r.exam}</a> <small>{count(r.items)}</small>
+   {PATTERN_LINKS[r.exam]&&<> · <a href={PATTERN_LINKS[r.exam]}>exam pattern</a></>}
    {subs.length>0&&<ul>{subs.map(s=><li key={s.path}><a href={s.path}>{s.subject}</a> <small>{count(s.items)}</small></li>)}</ul>}
   </li>})}</ul>
  </nav>;
