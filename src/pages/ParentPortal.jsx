@@ -246,7 +246,7 @@ function ParentPortal() {
                 <li>We review your post for spam.</li>
                 <li>It goes live on our Tutor's board.</li>
                 <li>Interested tutors unlock your number.</li>
-                <li>They WhatsApp you directly to arrange a free demo!</li>
+                <li>They WhatsApp you directly to discuss the tuition and arrange a demo.</li>
               </ol>
             </div>
           </div>
