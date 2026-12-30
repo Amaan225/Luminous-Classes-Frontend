@@ -11,7 +11,8 @@ import '../learner-dashboard.css';
 import {ACCOUNTS,api,serverNow,syncServer,useLearnerAccount} from '../learner-session';
 import {SignInGate,GoogleSignIn} from '../learner-account.jsx';
 const KEYS={profile:'t49-learn-profile-v1',active:'t49-learn-active-v1',results:'t49-learn-results-v1'};
-const DEFAULT={level:'school',target:'Class 8',subject:'Mathematics'};
+// Every published set and note is exam-level, so a new learner starts on an exam rather than an empty school picker.
+const DEFAULT={level:'exam',target:'SSC CGL',subject:WHOLE_EXAM};
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}}
 function validProfile(p){return p&&learnerTargets[p.level]?.includes(p.target)&&learnerSubjects[p.level]?.includes(p.subject)}

@@ -6,13 +6,13 @@ import LoadingState from '../components/LoadingState';
 import {ACCOUNTS,api,useLearnerAccount} from '../learner-session';
 import {SignInGate} from '../learner-account.jsx';
 import View from './LearnerDashboardView';
-import {matchesProfile,isExamLevel} from '../learner-content';
+import {matchesProfile} from '../learner-content';
 const DIFF={easy:1,moderate:2,hard:3};
-function readProfile(){try{const p=JSON.parse(localStorage.getItem('t49-learn-profile-v1'));if(p&&p.level&&p.target&&p.subject)return p}catch{/* no saved profile */}return {level:'school',target:'Class 8',subject:'Mathematics'}}
+function readProfile(){try{const p=JSON.parse(localStorage.getItem('t49-learn-profile-v1'));if(p&&p.level&&p.target&&p.subject)return p}catch{/* no saved profile */}return {level:'exam',target:'SSC CGL',subject:'Whole exam (no subject)'}}
 export default function LearnerDashboard(){
  const acct=useLearnerAccount(),nav=useNavigate();const [d,setD]=useState(null),[attempts,setAttempts]=useState([]),[notes,setNotes]=useState([]),[pending,setPending]=useState(null),[err,setErr]=useState(''),[msg,setMsg]=useState(''),[loading,setLoading]=useState(true),[prof,setProf]=useState('');
  const [cat,setCat]=useState({quizzes:[],notes:[]});useEffect(()=>{let live=true;try{const k=JSON.parse(localStorage.getItem('t49-catalog-cache-v1')||'null');if(k&&Array.isArray(k.d?.quizzes)&&Array.isArray(k.d?.notes)&&Date.now()-k.t<30*60e3)setCat({quizzes:k.d.quizzes,notes:k.d.notes})}catch{/* no cache */}fetch('/api/learn/catalog').then(r=>r.ok?r.json():null).then(c=>{if(live&&c&&Array.isArray(c.quizzes)&&Array.isArray(c.notes)){setCat(c);try{localStorage.setItem('t49-catalog-cache-v1',JSON.stringify({t:Date.now(),d:{notes:c.notes,quizzes:c.quizzes}}))}catch{/* storage blocked */}}}).catch(()=>{});return()=>{live=false}},[]);
- const prof2=readProfile();const dq=cat.quizzes.filter(q=>matchesProfile(q,prof2)&&!isExamLevel(q)).map((q,i)=>[q,i]).sort((a,b)=>(DIFF[a[0].difficulty]||9)-(DIFF[b[0].difficulty]||9)||a[1]-b[1]).map(x=>x[0]);const dn=cat.notes.filter(n=>matchesProfile(n,prof2));
+ const prof2=readProfile();const dq=cat.quizzes.filter(q=>matchesProfile(q,prof2)).map((q,i)=>[q,i]).sort((a,b)=>(DIFF[a[0].difficulty]||9)-(DIFF[b[0].difficulty]||9)||a[1]-b[1]).map(x=>x[0]);const dn=cat.notes.filter(n=>matchesProfile(n,prof2));
  const load=useCallback(async()=>{setLoading(true);setErr('');try{const me=await api('/me');setProf(me.name);setPending(me.deleteRequestedAt);if(me.deleteRequestedAt){setD({empty:true});setAttempts([]);setNotes([])}else{const [a,b,c]=await Promise.all([api('/dashboard'),api('/attempts?limit=20'),api('/notes')]);setD(a);setAttempts(b.attempts);setNotes(c.notes)}}catch(e){setErr(e.message)}finally{setLoading(false)}},[]);
  useEffect(()=>{if(acct.status==='in')load();else if(acct.status!=='loading')setLoading(false)},[acct.status,load]);
  async function exportData(){try{const r=await api('/data/export',{raw:true});if(!r.ok)throw Error('Could not export your data.');const url=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=url;a.download='tutor49-learner-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}catch(e){setMsg(e.message)}}
